@@ -1,0 +1,384 @@
+{
+  "info": {
+    "_postman_id": "b1d4e5f6-c7a8-9b0d-2e3f-4a5b6c7d8e9f",
+    "name": "Consumer Cart API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "consumer-cart-api"
+  },
+  "item": [
+    {
+      "name": "Lấy thông tin giỏ hàng",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}",
+            "description": "JWT token sau khi đăng nhập",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/cart",
+          "host": ["{{base_url}}"],
+          "path": ["cart"]
+        },
+        "description": "Lấy thông tin giỏ hàng hiện tại của người dùng đã đăng nhập"
+      },
+      "response": [
+        {
+          "name": "Giỏ hàng có sản phẩm",
+          "originalRequest": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}",
+                "description": "JWT token sau khi đăng nhập",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/cart",
+              "host": ["{{base_url}}"],
+              "path": ["cart"]
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"code\": 200,\n  \"message\": \"Thành công\",\n  \"data\": {\n    \"id\": 1,\n    \"totalItems\": 3,\n    \"totalPrice\": 205000,\n    \"items\": [\n      {\n        \"productId\": 1,\n        \"productName\": \"Gạo ST25 Hạt Ngọc Trời\",\n        \"productImage\": \"https://example.com/images/rice-st25.jpg\",\n        \"price\": 45000,\n        \"quantity\": 2,\n        \"subtotal\": 90000,\n        \"farmerName\": \"Trang Trại Miền Tây\"\n      },\n      {\n        \"productId\": 3,\n        \"productName\": \"Cà Chua Đà Lạt\",\n        \"productImage\": \"https://example.com/images/tomato-dalat.jpg\",\n        \"price\": 25000,\n        \"quantity\": 1,\n        \"subtotal\": 25000,\n        \"farmerName\": \"Nông Trại Đà Lạt\"\n      },\n      {\n        \"productId\": 5,\n        \"productName\": \"Bưởi Da Xanh\",\n        \"productImage\": \"https://example.com/images/green-pomelo.jpg\",\n        \"price\": 90000,\n        \"quantity\": 1,\n        \"subtotal\": 90000,\n        \"farmerName\": \"Vườn Trái Cây Miền Nam\"\n      }\n    ]\n  }\n}"
+        },
+        {
+          "name": "Giỏ hàng trống",
+          "originalRequest": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}",
+                "description": "JWT token sau khi đăng nhập",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/cart",
+              "host": ["{{base_url}}"],
+              "path": ["cart"]
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"code\": 200,\n  \"message\": \"Thành công\",\n  \"data\": {\n    \"id\": 1,\n    \"totalItems\": 0,\n    \"totalPrice\": 0,\n    \"items\": []\n  }\n}"
+        }
+      ]
+    },
+    {
+      "name": "Thêm sản phẩm vào giỏ hàng",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}",
+            "description": "JWT token sau khi đăng nhập",
+            "type": "text"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"productId\": 1,\n    \"quantity\": 2\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{base_url}}/cart/items",
+          "host": ["{{base_url}}"],
+          "path": ["cart", "items"]
+        },
+        "description": "Thêm một sản phẩm mới vào giỏ hàng hoặc cập nhật số lượng nếu đã có"
+      },
+      "response": [
+        {
+          "name": "Thêm sản phẩm thành công",
+          "originalRequest": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}",
+                "description": "JWT token sau khi đăng nhập",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"productId\": 1,\n    \"quantity\": 2\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/cart/items",
+              "host": ["{{base_url}}"],
+              "path": ["cart", "items"]
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"code\": 200,\n  \"message\": \"Thành công\",\n  \"data\": {\n    \"id\": 1,\n    \"totalItems\": 2,\n    \"totalPrice\": 90000,\n    \"items\": [\n      {\n        \"productId\": 1,\n        \"productName\": \"Gạo ST25 Hạt Ngọc Trời\",\n        \"productImage\": \"https://example.com/images/rice-st25.jpg\",\n        \"price\": 45000,\n        \"quantity\": 2,\n        \"subtotal\": 90000,\n        \"farmerName\": \"Trang Trại Miền Tây\"\n      }\n    ]\n  }\n}"
+        }
+      ]
+    },
+    {
+      "name": "Cập nhật số lượng sản phẩm",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}",
+            "description": "JWT token sau khi đăng nhập",
+            "type": "text"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"quantity\": 3\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{base_url}}/cart/items/1",
+          "host": ["{{base_url}}"],
+          "path": ["cart", "items", "1"]
+        },
+        "description": "Cập nhật số lượng của một sản phẩm trong giỏ hàng"
+      },
+      "response": [
+        {
+          "name": "Cập nhật số lượng thành công",
+          "originalRequest": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}",
+                "description": "JWT token sau khi đăng nhập",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"quantity\": 3\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/cart/items/1",
+              "host": ["{{base_url}}"],
+              "path": ["cart", "items", "1"]
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"code\": 200,\n  \"message\": \"Thành công\",\n  \"data\": {\n    \"id\": 1,\n    \"totalItems\": 3,\n    \"totalPrice\": 135000,\n    \"items\": [\n      {\n        \"productId\": 1,\n        \"productName\": \"Gạo ST25 Hạt Ngọc Trời\",\n        \"productImage\": \"https://example.com/images/rice-st25.jpg\",\n        \"price\": 45000,\n        \"quantity\": 3,\n        \"subtotal\": 135000,\n        \"farmerName\": \"Trang Trại Miền Tây\"\n      }\n    ]\n  }\n}"
+        }
+      ]
+    },
+    {
+      "name": "Xóa sản phẩm khỏi giỏ hàng",
+      "request": {
+        "method": "DELETE",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}",
+            "description": "JWT token sau khi đăng nhập",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/cart/items/1",
+          "host": ["{{base_url}}"],
+          "path": ["cart", "items", "1"]
+        },
+        "description": "Xóa một sản phẩm cụ thể khỏi giỏ hàng"
+      },
+      "response": [
+        {
+          "name": "Xóa sản phẩm thành công",
+          "originalRequest": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}",
+                "description": "JWT token sau khi đăng nhập",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/cart/items/1",
+              "host": ["{{base_url}}"],
+              "path": ["cart", "items", "1"]
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"code\": 200,\n  \"message\": \"Thành công\",\n  \"data\": {\n    \"id\": 1,\n    \"totalItems\": 2,\n    \"totalPrice\": 115000,\n    \"items\": [\n      {\n        \"productId\": 3,\n        \"productName\": \"Cà Chua Đà Lạt\",\n        \"productImage\": \"https://example.com/images/tomato-dalat.jpg\",\n        \"price\": 25000,\n        \"quantity\": 1,\n        \"subtotal\": 25000,\n        \"farmerName\": \"Nông Trại Đà Lạt\"\n      },\n      {\n        \"productId\": 5,\n        \"productName\": \"Bưởi Da Xanh\",\n        \"productImage\": \"https://example.com/images/green-pomelo.jpg\",\n        \"price\": 90000,\n        \"quantity\": 1,\n        \"subtotal\": 90000,\n        \"farmerName\": \"Vườn Trái Cây Miền Nam\"\n      }\n    ]\n  }\n}"
+        }
+      ]
+    },
+    {
+      "name": "Xóa toàn bộ giỏ hàng",
+      "request": {
+        "method": "DELETE",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}",
+            "description": "JWT token sau khi đăng nhập",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/cart",
+          "host": ["{{base_url}}"],
+          "path": ["cart"]
+        },
+        "description": "Xóa tất cả sản phẩm khỏi giỏ hàng"
+      },
+      "response": [
+        {
+          "name": "Xóa toàn bộ giỏ hàng thành công",
+          "originalRequest": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}",
+                "description": "JWT token sau khi đăng nhập",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/cart",
+              "host": ["{{base_url}}"],
+              "path": ["cart"]
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"code\": 200,\n  \"message\": \"Thành công\",\n  \"data\": {\n    \"id\": 1,\n    \"totalItems\": 0,\n    \"totalPrice\": 0,\n    \"items\": []\n  }\n}"
+        }
+      ]
+    }
+  ],
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "exec": [""]
+      }
+    },
+    {
+      "listen": "test",
+      "script": {
+        "type": "text/javascript",
+        "exec": [""]
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:8080/api/v1",
+      "type": "string"
+    },
+    {
+      "key": "token",
+      "value": "eyJhbGciOiJIUzUxMiJ9...",
+      "type": "string"
+    }
+  ]
+} 

@@ -1,0 +1,403 @@
+{
+  "info": {
+    "name": "Transporter Update APIs",
+    "description": "APIs cho usecase Cập nhật thông tin vận chuyển",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Cập nhật trạng thái giao hàng",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}",
+            "type": "text"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"status\": \"IN_TRANSIT\",\n    \"updateTime\": \"2023-06-15T14:20:00\",\n    \"location\": \"Quận 1, TP.HCM\",\n    \"note\": \"Đang trên đường giao hàng\"\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/transporter/orders/1/status",
+          "host": ["{{base_url}}"],
+          "path": ["transporter", "orders", "1", "status"]
+        },
+        "description": "API cập nhật trạng thái giao hàng (Đang giao/Đã giao)"
+      },
+      "response": [
+        {
+          "name": "Success Response",
+          "originalRequest": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"status\": \"IN_TRANSIT\",\n    \"updateTime\": \"2023-06-15T14:20:00\",\n    \"location\": \"Quận 1, TP.HCM\",\n    \"note\": \"Đang trên đường giao hàng\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/transporter/orders/1/status",
+              "host": ["{{base_url}}"],
+              "path": ["transporter", "orders", "1", "status"]
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "cookie": [],
+          "body": {
+            "orderId": 1,
+            "orderStatus": "IN_TRANSIT",
+            "orderDate": "2023-06-15T10:30:00",
+            "estimatedDeliveryDate": "2023-06-16T15:00:00",
+            "consumerName": "Nguyễn Văn A",
+            "consumerPhone": "0123456789",
+            "shippingAddress": "123 Đường ABC, Phường XYZ, Quận 1, TP.HCM",
+            "orderAmount": 150000.00,
+            "items": [
+              {
+                "itemId": 1,
+                "productName": "Rau cải xanh",
+                "quantity": 2,
+                "unitPrice": 25000.00,
+                "totalPrice": 50000.00
+              },
+              {
+                "itemId": 2,
+                "productName": "Cà chua",
+                "quantity": 3,
+                "unitPrice": 20000.00,
+                "totalPrice": 60000.00
+              },
+              {
+                "itemId": 3,
+                "productName": "Dưa leo",
+                "quantity": 1,
+                "unitPrice": 40000.00,
+                "totalPrice": 40000.00
+              }
+            ],
+            "transportUpdates": [
+              {
+                "updateId": 1,
+                "status": "PENDING",
+                "updateTime": "2023-06-15T10:30:00",
+                "issueDescription": "Đơn hàng mới được tạo",
+                "issueImages": null
+              },
+              {
+                "updateId": 2,
+                "status": "IN_TRANSIT",
+                "updateTime": "2023-06-15T14:20:00",
+                "issueDescription": "Đang trên đường giao hàng",
+                "issueImages": null,
+                "location": "Quận 1, TP.HCM"
+              }
+            ]
+          }
+        },
+        {
+          "name": "Error Response - Invalid Status",
+          "originalRequest": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"status\": \"DELIVERED\",\n    \"updateTime\": \"2023-06-15T14:20:00\",\n    \"location\": \"Quận 1, TP.HCM\",\n    \"note\": \"Đã giao hàng\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/transporter/orders/1/status",
+              "host": ["{{base_url}}"],
+              "path": ["transporter", "orders", "1", "status"]
+            }
+          },
+          "status": "Bad Request",
+          "code": 400,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "cookie": [],
+          "body": {
+            "error": "Trạng thái không hợp lệ, vui lòng kiểm tra quy trình cập nhật"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Báo cáo sự cố vận chuyển",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}",
+            "type": "text"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"issueType\": \"DAMAGED\",\n    \"issueDescription\": \"Hàng hóa bị hư hỏng do va đập\",\n    \"issueImages\": [\n        \"https://example.com/images/damage1.jpg\",\n        \"https://example.com/images/damage2.jpg\"\n    ],\n    \"location\": \"Quận 2, TP.HCM\",\n    \"updateTime\": \"2023-06-15T15:30:00\"\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/transporter/orders/1/issues",
+          "host": ["{{base_url}}"],
+          "path": ["transporter", "orders", "1", "issues"]
+        },
+        "description": "API báo cáo sự cố vận chuyển (Hỏng hàng/Mất hàng/Trễ giao)"
+      },
+      "response": [
+        {
+          "name": "Success Response",
+          "originalRequest": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"issueType\": \"DAMAGED\",\n    \"issueDescription\": \"Hàng hóa bị hư hỏng do va đập\",\n    \"issueImages\": [\n        \"https://example.com/images/damage1.jpg\",\n        \"https://example.com/images/damage2.jpg\"\n    ],\n    \"location\": \"Quận 2, TP.HCM\",\n    \"updateTime\": \"2023-06-15T15:30:00\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/transporter/orders/1/issues",
+              "host": ["{{base_url}}"],
+              "path": ["transporter", "orders", "1", "issues"]
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "cookie": [],
+          "body": {
+            "issueId": 1,
+            "orderId": 1,
+            "issueType": "DAMAGED",
+            "issueDescription": "Hàng hóa bị hư hỏng do va đập",
+            "issueImages": [
+              "https://example.com/images/damage1.jpg",
+              "https://example.com/images/damage2.jpg"
+            ],
+            "location": "Quận 2, TP.HCM",
+            "updateTime": "2023-06-15T15:30:00",
+            "status": "PENDING",
+            "adminNote": null,
+            "resolution": null
+          }
+        },
+        {
+          "name": "Error Response - Missing Description",
+          "originalRequest": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"issueType\": \"DAMAGED\",\n    \"issueImages\": [\n        \"https://example.com/images/damage1.jpg\"\n    ],\n    \"location\": \"Quận 2, TP.HCM\",\n    \"updateTime\": \"2023-06-15T15:30:00\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/transporter/orders/1/issues",
+              "host": ["{{base_url}}"],
+              "path": ["transporter", "orders", "1", "issues"]
+            }
+          },
+          "status": "Bad Request",
+          "code": 400,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "cookie": [],
+          "body": {
+            "error": "Vui lòng cung cấp chi tiết sự cố"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Xác nhận giao hàng thành công",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}",
+            "type": "text"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"deliveryTime\": \"2023-06-15T16:45:00\",\n    \"signatureImage\": \"https://example.com/images/signature.jpg\",\n    \"deliveryNote\": \"Khách hàng đã ký nhận\",\n    \"deliveryImages\": [\n        \"https://example.com/images/delivery1.jpg\",\n        \"https://example.com/images/delivery2.jpg\"\n    ]\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/transporter/orders/1/delivery",
+          "host": ["{{base_url}}"],
+          "path": ["transporter", "orders", "1", "delivery"]
+        },
+        "description": "API xác nhận giao hàng thành công"
+      },
+      "response": [
+        {
+          "name": "Success Response",
+          "originalRequest": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"deliveryTime\": \"2023-06-15T16:45:00\",\n    \"signatureImage\": \"https://example.com/images/signature.jpg\",\n    \"deliveryNote\": \"Khách hàng đã ký nhận\",\n    \"deliveryImages\": [\n        \"https://example.com/images/delivery1.jpg\",\n        \"https://example.com/images/delivery2.jpg\"\n    ]\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/transporter/orders/1/delivery",
+              "host": ["{{base_url}}"],
+              "path": ["transporter", "orders", "1", "delivery"]
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "cookie": [],
+          "body": {
+            "orderId": 1,
+            "orderStatus": "DELIVERED",
+            "orderDate": "2023-06-15T10:30:00",
+            "estimatedDeliveryDate": "2023-06-16T15:00:00",
+            "actualDeliveryDate": "2023-06-15T16:45:00",
+            "consumerName": "Nguyễn Văn A",
+            "consumerPhone": "0123456789",
+            "shippingAddress": "123 Đường ABC, Phường XYZ, Quận 1, TP.HCM",
+            "orderAmount": 150000.00,
+            "items": [
+              {
+                "itemId": 1,
+                "productName": "Rau cải xanh",
+                "quantity": 2,
+                "unitPrice": 25000.00,
+                "totalPrice": 50000.00
+              },
+              {
+                "itemId": 2,
+                "productName": "Cà chua",
+                "quantity": 3,
+                "unitPrice": 20000.00,
+                "totalPrice": 60000.00
+              },
+              {
+                "itemId": 3,
+                "productName": "Dưa leo",
+                "quantity": 1,
+                "unitPrice": 40000.00,
+                "totalPrice": 40000.00
+              }
+            ],
+            "transportUpdates": [
+              {
+                "updateId": 1,
+                "status": "PENDING",
+                "updateTime": "2023-06-15T10:30:00",
+                "issueDescription": "Đơn hàng mới được tạo",
+                "issueImages": null
+              },
+              {
+                "updateId": 2,
+                "status": "IN_TRANSIT",
+                "updateTime": "2023-06-15T14:20:00",
+                "issueDescription": "Đang trên đường giao hàng",
+                "issueImages": null,
+                "location": "Quận 1, TP.HCM"
+              },
+              {
+                "updateId": 3,
+                "status": "DELIVERED",
+                "updateTime": "2023-06-15T16:45:00",
+                "issueDescription": "Khách hàng đã ký nhận",
+                "issueImages": [
+                  "https://example.com/images/delivery1.jpg",
+                  "https://example.com/images/delivery2.jpg"
+                ],
+                "signatureImage": "https://example.com/images/signature.jpg"
+              }
+            ]
+          }
+        },
+        {
+          "name": "Error Response - System Error",
+          "originalRequest": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"deliveryTime\": \"2023-06-15T16:45:00\",\n    \"signatureImage\": \"https://example.com/images/signature.jpg\",\n    \"deliveryNote\": \"Khách hàng đã ký nhận\",\n    \"deliveryImages\": [\n        \"https://example.com/images/delivery1.jpg\",\n        \"https://example.com/images/delivery2.jpg\"\n    ]\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/transporter/orders/1/delivery",
+              "host": ["{{base_url}}"],
+              "path": ["transporter", "orders", "1", "delivery"]
+            }
+          },
+          "status": "Internal Server Error",
+          "code": 500,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "cookie": [],
+          "body": {
+            "error": "Có lỗi xảy ra, vui lòng thử lại"
+          }
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:8080",
+      "type": "string"
+    },
+    {
+      "key": "token",
+      "value": "your_jwt_token_here",
+      "type": "string"
+    }
+  ]
+} 

@@ -1,0 +1,444 @@
+{
+  "info": {
+    "_postman_id": "f1e2d3c4-b5a6-7b8c-9d0e-f1e2d3c4b5a6",
+    "name": "Consumer Order Tracking API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "consumer-order-tracking-api"
+  },
+  "item": [
+    {
+      "name": "Lấy danh sách đơn hàng",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}",
+            "description": "JWT token sau khi đăng nhập",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/track/orders?status=&keyword=&page=0&size=10",
+          "host": ["{{base_url}}"],
+          "path": ["track", "orders"],
+          "query": [
+            {
+              "key": "status",
+              "value": "",
+              "description": "Lọc theo trạng thái (pending, confirmed, shipping, delivered, cancelled)"
+            },
+            {
+              "key": "keyword",
+              "value": "",
+              "description": "Tìm kiếm theo từ khóa (ID đơn hàng hoặc địa chỉ giao hàng)"
+            },
+            {
+              "key": "page",
+              "value": "0",
+              "description": "Trang hiện tại (bắt đầu từ 0)"
+            },
+            {
+              "key": "size",
+              "value": "10",
+              "description": "Số đơn hàng mỗi trang"
+            }
+          ]
+        },
+        "description": "Lấy danh sách đơn hàng của người tiêu dùng đã đăng nhập, có thể lọc theo trạng thái và từ khóa"
+      },
+      "response": [
+        {
+          "name": "Danh sách đơn hàng",
+          "originalRequest": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}",
+                "description": "JWT token sau khi đăng nhập",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/track/orders?status=&keyword=&page=0&size=10",
+              "host": ["{{base_url}}"],
+              "path": ["track", "orders"],
+              "query": [
+                {
+                  "key": "status",
+                  "value": ""
+                },
+                {
+                  "key": "keyword",
+                  "value": ""
+                },
+                {
+                  "key": "page",
+                  "value": "0"
+                },
+                {
+                  "key": "size",
+                  "value": "10"
+                }
+              ]
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"code\": 200,\n  \"message\": \"Lấy danh sách đơn hàng thành công\",\n  \"data\": {\n    \"orders\": [\n      {\n        \"id\": 101,\n        \"orderNumber\": \"ORD-101\",\n        \"status\": \"shipping\",\n        \"statusDescription\": \"Đang giao hàng\",\n        \"totalAmount\": 145000.00,\n        \"itemCount\": 2,\n        \"primaryProductName\": \"Gạo ST25 Hạt Ngọc Trời\",\n        \"primaryProductImage\": \"https://example.com/images/rice-st25.jpg\",\n        \"farmerName\": \"Nguyễn Văn An\",\n        \"farmName\": \"Trang Trại Miền Tây\",\n        \"createdAt\": \"2023-11-10T08:15:30\",\n        \"updatedAt\": \"2023-11-10T10:25:45\",\n        \"canCancel\": false\n      },\n      {\n        \"id\": 102,\n        \"orderNumber\": \"ORD-102\",\n        \"status\": \"confirmed\",\n        \"statusDescription\": \"Đã xác nhận\",\n        \"totalAmount\": 78000.00,\n        \"itemCount\": 3,\n        \"primaryProductName\": \"Cam Sành Hòa Bình\",\n        \"primaryProductImage\": \"https://example.com/images/cam-sanh.jpg\",\n        \"farmerName\": \"Trần Thị Bình\",\n        \"farmName\": \"Vườn Cam Sành\",\n        \"createdAt\": \"2023-11-09T14:30:20\",\n        \"updatedAt\": \"2023-11-09T15:10:45\",\n        \"canCancel\": true\n      },\n      {\n        \"id\": 103,\n        \"orderNumber\": \"ORD-103\",\n        \"status\": \"delivered\",\n        \"statusDescription\": \"Đã giao hàng\",\n        \"totalAmount\": 210000.00,\n        \"itemCount\": 4,\n        \"primaryProductName\": \"Bưởi Da Xanh\",\n        \"primaryProductImage\": \"https://example.com/images/buoi-da-xanh.jpg\",\n        \"farmerName\": \"Lê Văn Chương\",\n        \"farmName\": \"Vườn Trái Cây Miền Nam\",\n        \"createdAt\": \"2023-11-05T09:20:15\",\n        \"updatedAt\": \"2023-11-07T14:15:30\",\n        \"canCancel\": false\n      }\n    ],\n    \"page\": 0,\n    \"size\": 10,\n    \"totalElements\": 8,\n    \"totalPages\": 1,\n    \"hasNext\": false,\n    \"hasPrevious\": false,\n    \"pendingCount\": 1,\n    \"confirmedCount\": 2,\n    \"shippingCount\": 1,\n    \"deliveredCount\": 3,\n    \"cancelledCount\": 1\n  }\n}"
+        }
+      ]
+    },
+    {
+      "name": "Lấy chi tiết đơn hàng",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}",
+            "description": "JWT token sau khi đăng nhập",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/track/orders/101",
+          "host": ["{{base_url}}"],
+          "path": ["track", "orders", "101"]
+        },
+        "description": "Lấy thông tin chi tiết của một đơn hàng bao gồm các sản phẩm và trạng thái vận chuyển"
+      },
+      "response": [
+        {
+          "name": "Chi tiết đơn hàng",
+          "originalRequest": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}",
+                "description": "JWT token sau khi đăng nhập",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/track/orders/101",
+              "host": ["{{base_url}}"],
+              "path": ["track", "orders", "101"]
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"code\": 200,\n  \"message\": \"Lấy thông tin chi tiết đơn hàng thành công\",\n  \"data\": {\n    \"id\": 101,\n    \"orderNumber\": \"ORD-101\",\n    \"status\": \"shipping\",\n    \"statusDescription\": \"Đang giao hàng\",\n    \"totalAmount\": 145000.00,\n    \"shippingAddress\": \"123 Đường Lê Lợi, Quận 1, TP.HCM\",\n    \"consumerPhone\": \"0901234567\",\n    \"createdAt\": \"2023-11-10T08:15:30\",\n    \"updatedAt\": \"2023-11-10T10:25:45\",\n    \"farmerId\": 15,\n    \"farmerName\": \"Nguyễn Văn An\",\n    \"farmName\": \"Trang Trại Miền Tây\",\n    \"farmerPhone\": \"0912345678\",\n    \"transporterId\": 5,\n    \"transporterName\": \"Công ty Vận chuyển Nhanh\",\n    \"transporterPhone\": \"0987654321\",\n    \"currentLocation\": \"TP.HCM\",\n    \"estimatedDeliveryTime\": \"2023-11-12T15:00:00\",\n    \"transportUpdates\": [\n      {\n        \"id\": 501,\n        \"status\": \"order_received\",\n        \"statusDescription\": \"Đơn vị vận chuyển đã nhận đơn hàng\",\n        \"updateTime\": \"2023-11-10T09:30:00\",\n        \"transporterName\": \"Công ty Vận chuyển Nhanh\",\n        \"issueDescription\": null,\n        \"issueImages\": null\n      },\n      {\n        \"id\": 502,\n        \"status\": \"shipping\",\n        \"statusDescription\": \"Đang vận chuyển\",\n        \"updateTime\": \"2023-11-10T10:25:45\",\n        \"transporterName\": \"Công ty Vận chuyển Nhanh\",\n        \"issueDescription\": null,\n        \"issueImages\": null\n      }\n    ],\n    \"items\": [\n      {\n        \"id\": 201,\n        \"productId\": 1,\n        \"productName\": \"Gạo ST25 Hạt Ngọc Trời\",\n        \"productImage\": \"https://example.com/images/rice-st25.jpg\",\n        \"quantity\": 2,\n        \"price\": 45000.00,\n        \"subtotal\": 90000.00\n      },\n      {\n        \"id\": 202,\n        \"productId\": 8,\n        \"productName\": \"Khoai Lang Tím\",\n        \"productImage\": \"https://example.com/images/purple-sweet-potato.jpg\",\n        \"quantity\": 1,\n        \"price\": 55000.00,\n        \"subtotal\": 55000.00\n      }\n    ],\n    \"canCancel\": false\n  }\n}"
+        }
+      ]
+    },
+    {
+      "name": "Hủy đơn hàng",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}",
+            "description": "JWT token sau khi đăng nhập",
+            "type": "text"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"cancelReason\": \"Tôi muốn thay đổi sản phẩm trong đơn hàng này. Sẽ đặt lại sau.\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{base_url}}/track/orders/102/cancel",
+          "host": ["{{base_url}}"],
+          "path": ["track", "orders", "102", "cancel"]
+        },
+        "description": "Hủy đơn hàng nếu vẫn còn trong thời gian cho phép (pending hoặc confirmed + trong 10 phút)"
+      },
+      "response": [
+        {
+          "name": "Hủy đơn hàng thành công",
+          "originalRequest": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}",
+                "description": "JWT token sau khi đăng nhập",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"cancelReason\": \"Tôi muốn thay đổi sản phẩm trong đơn hàng này. Sẽ đặt lại sau.\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/track/orders/102/cancel",
+              "host": ["{{base_url}}"],
+              "path": ["track", "orders", "102", "cancel"]
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"code\": 200,\n  \"message\": \"Hủy đơn hàng thành công\",\n  \"data\": {\n    \"id\": 102,\n    \"orderNumber\": \"ORD-102\",\n    \"status\": \"cancelled\",\n    \"statusDescription\": \"Đã hủy\",\n    \"totalAmount\": 78000.00,\n    \"shippingAddress\": \"456 Đường Nguyễn Huệ, Quận 1, TP.HCM\",\n    \"consumerPhone\": \"0901234567\",\n    \"createdAt\": \"2023-11-09T14:30:20\",\n    \"updatedAt\": \"2023-11-09T15:35:10\",\n    \"farmerId\": 22,\n    \"farmerName\": \"Trần Thị Bình\",\n    \"farmName\": \"Vườn Cam Sành\",\n    \"farmerPhone\": \"0923456789\",\n    \"transporterId\": null,\n    \"transporterName\": null,\n    \"transporterPhone\": null,\n    \"currentLocation\": null,\n    \"estimatedDeliveryTime\": null,\n    \"transportUpdates\": [],\n    \"items\": [\n      {\n        \"id\": 301,\n        \"productId\": 45,\n        \"productName\": \"Cam Sành Hòa Bình\",\n        \"productImage\": \"https://example.com/images/cam-sanh.jpg\",\n        \"quantity\": 2,\n        \"price\": 25000.00,\n        \"subtotal\": 50000.00\n      },\n      {\n        \"id\": 302,\n        \"productId\": 32,\n        \"productName\": \"Chanh Không Hạt\",\n        \"productImage\": \"https://example.com/images/seedless-lemon.jpg\",\n        \"quantity\": 1,\n        \"price\": 28000.00,\n        \"subtotal\": 28000.00\n      }\n    ],\n    \"canCancel\": false\n  }\n}"
+        }
+      ]
+    },
+    {
+      "name": "Lấy đơn hàng đang hoạt động",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}",
+            "description": "JWT token sau khi đăng nhập",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/track/active-orders?page=0&size=10",
+          "host": ["{{base_url}}"],
+          "path": ["track", "active-orders"],
+          "query": [
+            {
+              "key": "page",
+              "value": "0",
+              "description": "Trang hiện tại (bắt đầu từ 0)"
+            },
+            {
+              "key": "size",
+              "value": "10",
+              "description": "Số đơn hàng mỗi trang"
+            }
+          ]
+        },
+        "description": "Lấy danh sách đơn hàng đang hoạt động (chưa hoàn thành hoặc hủy)"
+      },
+      "response": [
+        {
+          "name": "Danh sách đơn hàng đang hoạt động",
+          "originalRequest": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}",
+                "description": "JWT token sau khi đăng nhập",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/track/active-orders?page=0&size=10",
+              "host": ["{{base_url}}"],
+              "path": ["track", "active-orders"],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "0"
+                },
+                {
+                  "key": "size",
+                  "value": "10"
+                }
+              ]
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"code\": 200,\n  \"message\": \"Lấy danh sách đơn hàng đang hoạt động thành công\",\n  \"data\": {\n    \"orders\": [\n      {\n        \"id\": 101,\n        \"orderNumber\": \"ORD-101\",\n        \"status\": \"shipping\",\n        \"statusDescription\": \"Đang giao hàng\",\n        \"totalAmount\": 145000.00,\n        \"itemCount\": 2,\n        \"primaryProductName\": \"Gạo ST25 Hạt Ngọc Trời\",\n        \"primaryProductImage\": \"https://example.com/images/rice-st25.jpg\",\n        \"farmerName\": \"Nguyễn Văn An\",\n        \"farmName\": \"Trang Trại Miền Tây\",\n        \"createdAt\": \"2023-11-10T08:15:30\",\n        \"updatedAt\": \"2023-11-10T10:25:45\",\n        \"canCancel\": false\n      },\n      {\n        \"id\": 104,\n        \"orderNumber\": \"ORD-104\",\n        \"status\": \"pending\",\n        \"statusDescription\": \"Chờ xác nhận\",\n        \"totalAmount\": 65000.00,\n        \"itemCount\": 1,\n        \"primaryProductName\": \"Chuối Già Nam Mỹ\",\n        \"primaryProductImage\": \"https://example.com/images/banana.jpg\",\n        \"farmerName\": \"Phạm Văn Dũng\",\n        \"farmName\": \"Nông Trại Xanh\",\n        \"createdAt\": \"2023-11-10T16:40:20\",\n        \"updatedAt\": \"2023-11-10T16:40:20\",\n        \"canCancel\": true\n      }\n    ],\n    \"page\": 0,\n    \"size\": 10,\n    \"totalElements\": 4,\n    \"totalPages\": 1,\n    \"hasNext\": false,\n    \"hasPrevious\": false,\n    \"pendingCount\": 1,\n    \"confirmedCount\": 2,\n    \"shippingCount\": 1,\n    \"deliveredCount\": 0,\n    \"cancelledCount\": 0\n  }\n}"
+        }
+      ]
+    },
+    {
+      "name": "Lấy lịch sử đơn hàng",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}",
+            "description": "JWT token sau khi đăng nhập",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/track/order-history?page=0&size=10",
+          "host": ["{{base_url}}"],
+          "path": ["track", "order-history"],
+          "query": [
+            {
+              "key": "page",
+              "value": "0",
+              "description": "Trang hiện tại (bắt đầu từ 0)"
+            },
+            {
+              "key": "size",
+              "value": "10",
+              "description": "Số đơn hàng mỗi trang"
+            }
+          ]
+        },
+        "description": "Lấy lịch sử đơn hàng (đã hoàn thành hoặc đã hủy)"
+      },
+      "response": [
+        {
+          "name": "Lịch sử đơn hàng",
+          "originalRequest": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}",
+                "description": "JWT token sau khi đăng nhập",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/track/order-history?page=0&size=10",
+              "host": ["{{base_url}}"],
+              "path": ["track", "order-history"],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "0"
+                },
+                {
+                  "key": "size",
+                  "value": "10"
+                }
+              ]
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"code\": 200,\n  \"message\": \"Lấy lịch sử đơn hàng thành công\",\n  \"data\": {\n    \"orders\": [\n      {\n        \"id\": 103,\n        \"orderNumber\": \"ORD-103\",\n        \"status\": \"delivered\",\n        \"statusDescription\": \"Đã giao hàng\",\n        \"totalAmount\": 210000.00,\n        \"itemCount\": 4,\n        \"primaryProductName\": \"Bưởi Da Xanh\",\n        \"primaryProductImage\": \"https://example.com/images/buoi-da-xanh.jpg\",\n        \"farmerName\": \"Lê Văn Chương\",\n        \"farmName\": \"Vườn Trái Cây Miền Nam\",\n        \"createdAt\": \"2023-11-05T09:20:15\",\n        \"updatedAt\": \"2023-11-07T14:15:30\",\n        \"canCancel\": false\n      },\n      {\n        \"id\": 102,\n        \"orderNumber\": \"ORD-102\",\n        \"status\": \"cancelled\",\n        \"statusDescription\": \"Đã hủy\",\n        \"totalAmount\": 78000.00,\n        \"itemCount\": 3,\n        \"primaryProductName\": \"Cam Sành Hòa Bình\",\n        \"primaryProductImage\": \"https://example.com/images/cam-sanh.jpg\",\n        \"farmerName\": \"Trần Thị Bình\",\n        \"farmName\": \"Vườn Cam Sành\",\n        \"createdAt\": \"2023-11-09T14:30:20\",\n        \"updatedAt\": \"2023-11-09T15:35:10\",\n        \"canCancel\": false\n      },\n      {\n        \"id\": 100,\n        \"orderNumber\": \"ORD-100\",\n        \"status\": \"delivered\",\n        \"statusDescription\": \"Đã giao hàng\",\n        \"totalAmount\": 125000.00,\n        \"itemCount\": 2,\n        \"primaryProductName\": \"Xoài Cát Hòa Lộc\",\n        \"primaryProductImage\": \"https://example.com/images/mango.jpg\",\n        \"farmerName\": \"Trần Văn Em\",\n        \"farmName\": \"Vườn Xoài Tiền Giang\",\n        \"createdAt\": \"2023-11-02T10:15:20\",\n        \"updatedAt\": \"2023-11-04T08:45:30\",\n        \"canCancel\": false\n      }\n    ],\n    \"page\": 0,\n    \"size\": 10,\n    \"totalElements\": 4,\n    \"totalPages\": 1,\n    \"hasNext\": false,\n    \"hasPrevious\": false,\n    \"pendingCount\": 0,\n    \"confirmedCount\": 0,\n    \"shippingCount\": 0,\n    \"deliveredCount\": 3,\n    \"cancelledCount\": 1\n  }\n}"
+        }
+      ]
+    },
+    {
+      "name": "Lấy mã QR đơn hàng",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}",
+            "description": "JWT token sau khi đăng nhập",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/track/orders/101/qr-code",
+          "host": ["{{base_url}}"],
+          "path": ["track", "orders", "101", "qr-code"]
+        },
+        "description": "Lấy mã QR chứa thông tin đơn hàng và nguồn gốc sản phẩm"
+      },
+      "response": [
+        {
+          "name": "Mã QR đơn hàng",
+          "originalRequest": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}",
+                "description": "JWT token sau khi đăng nhập",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/track/orders/101/qr-code",
+              "host": ["{{base_url}}"],
+              "path": ["track", "orders", "101", "qr-code"]
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"code\": 200,\n  \"message\": \"Lấy mã QR thành công\",\n  \"data\": \"iVBORw0KGgoAAAANSUhEUgAAAMAAAADACAYAAABS3GwHAAAACXBIWXMAAAsTAAALEwEAmpwYAAAF0WlUWHRYTUw6Y29tLmFkb2JlLnhtcAAAAAAAPD94cGFja2V0IGJlZ2luPSLvu78iIGlkPSJXNU0wTXBDZWhpSHpyZVN6TlRjemtjOWQiPz4gPHg6eG1wbWV0YSB4bWxuczp4PSJhZG9iZTpuczptZXRhLyIgeDp4bXB0az0iQWRvYmUgWE1QIENvcmUgNy4yLWMwMDAgNzkuMWI2NWE3OWI0LCAyMDIyLzA2LzEzLTIyOjAxOjAxICAgICAgICAiPiA8cmRmOlJERiB4bWxuczpyZGY9Imh0dHA6Ly93d3cudzMub3JnLzE5OTkvMDIvMjItcmRmLXN5bnRheC1ucyMiPiA8cmRmOkRlc2NyaXB0aW9uIHJkZjphYm91dD0iIiB4bWxuczp4bXA9Imh0dHA6Ly9ucy5hZG9iZS5jb20veGFwLzEuMC8iIHhtbG5zOnhtcE1NPSJodHRwOi8vbnMuYWRvYmUuY29tL3hhcC8xLjAvbW0vIiB4bWxuczpzdEV2dD0iaHR0cDovL25zLmFkb2JlLmNvbS94YXAvMS4wL3NUeXBlL1Jlc291cmNlRXZlbnQjIiB4bWxuczpkYz0iaHR0cDovL3B1cmwub3JnL2RjL2VsZW1lbnRzLzEuMS8iIHhtbG5zOnBob3Rvc2hvcD0iaHR0cDovL25zLmFkb2JlLmNvbS9waG90b3Nob3AvMS4wLyIgeG1wOkNyZWF0b3JUb29sPSJBZG9iZSBQaG90b3Nob3AgMjQuMCAoTWFjaW50b3NoKSIgeG1wOkNyZWF0ZURhdGU9IjIwMjMtMTEtMTBUMTQ6MzA6NDUrMDcwMCIgeG1wOk1ldGFkYXRhRGF0ZT0iMjAyMy0xMS0xMFQxNDozMDo0NSswNzAwIiB4bXA6TW9kaWZ5RGF0ZT0iMjAyMy0xMS0xMFQxNDozMDo0NSswNzAwIiB4bXBNTTpJbnN0YW5jZUlEPSJ4bXAuaWlkOjY5ZDM4ZjM0LTM4ZTAtNDZiZi1hMzA2LTNmYzM0ZjM0ZjM0ZiIgeG1wTU06RG9jdW1lbnRJRD0iYWRvYmU6ZG9jaWQ6cGhvdG9zaG9wOjY5ZDM4ZjM0LTM4ZTAtNDZiZi1hMzA2LTNmYzM0ZjM0ZjM0ZiIgeG1wTU06T3JpZ2luYWxEb2N1bWVudElEPSJ4bXAuZGlkOjY5ZDM4ZjM0LTM4ZTAtNDZiZi1hMzA2LTNmYzM0ZjM0ZjM0ZiIgZGM6Zm9ybWF0PSJpbWFnZS9wbmciIHBob3Rvc2hvcDpDb2xvck1vZGU9IjMiPiA8eG1wTU06SGlzdG9yeT4gPHJkZjpTZXE+IDxyZGY6bGkgc3RFdnQ6YWN0aW9uPSJjcmVhdGVkIiBzdEV2dDppbnN0YW5jZUlEPSJ4bXAuaWlkOjY5ZDM4ZjM0LTM4ZTAtNDZiZi1hMzA2LTNmYzM0ZjM0ZjM0ZiIgc3RFdnQ6d2hlbj0iMjAyMy0xMS0xMFQxNDozMDo0NSswNzAwIiBzdEV2dDpzb2Z0d2FyZUFnZW50PSJBZG9iZSBQaG90b3Nob3AgMjQuMCAoTWFjaW50b3NoKSIvPiA8L3JkZjpTZXE+IDwveG1wTU06SGlzdG9yeT4gPC9yZGY6RGVzY3JpcHRpb24+IDwvcmRmOlJERj4gPC94OnhtcG1ldGE+IDw/eHBhY2tldCBlbmQ9InIiPz4=\"\n}"
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:8080/api/v1"
+    },
+    {
+      "key": "token",
+      "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9..."
+    }
+  ]
+} 

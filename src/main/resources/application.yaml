@@ -1,0 +1,137 @@
+server:
+  servlet:
+    context-path: ${SERVER_CONTEXT_PATH}
+
+  port: ${SERVER_PORT}
+
+spring:
+  datasource:
+    url: ${DB_URL}
+    username: ${DB_USERNAME}
+    password: ${DB_PASSWORD}
+    driver-class-name: ${DB_DRIVER}
+    hikari:
+      read-only: false
+      auto-commit: true
+      maximum-pool-size: ${DB_MAX_POOL_SIZE}
+      minimum-idle: ${DB_MIN_IDLE}
+      idle-timeout: ${DB_IDLE_TIMEOUT}
+      connection-timeout: ${DB_CONNECTION_TIMEOUT}
+      max-lifetime: ${DB_MAX_LIFETIME}
+  jpa:
+    hibernate:
+      ddl-auto: none
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+        dialect: org.hibernate.dialect.MySQL8Dialect
+        jdbc:
+          batch_size: 10
+          batch_versioned_data: true
+        connection:
+          provider_disables_autocommit: false
+        id:
+          new_generator_mappings: true
+        order_inserts: true
+        order_updates: true
+        generate_statistics: false
+        flush_before_completion: true
+        current_session_context_class: thread
+    open-in-view: false
+    defer-datasource-initialization: true
+  sql:
+    init:
+      mode: never
+  task:
+    scheduling:
+      enabled: true
+  mail:
+    host: ${MAIL_HOST}
+    port: ${MAIL_PORT}
+    username: ${MAIL_USERNAME}
+    password: ${MAIL_PASSWORD}
+    properties:
+      mail:
+        smtp:
+          auth: true
+          starttls:
+            enable: true
+          ssl:
+            trust: smtp.gmail.com
+          connectiontimeout: ${MAIL_CONNECTION_TIMEOUT}
+          timeout: ${MAIL_TIMEOUT}
+          writetimeout: ${MAIL_WRITE_TIMEOUT}
+  # Cấu hình MVC
+  mvc:
+    throw-exception-if-no-handler-found: true
+    static-path-pattern: /static/**
+  # Tắt tính năng static resources mặc định
+  web:
+    resources:
+      add-mappings: false
+  application:
+    name: Ebook Consume API
+  transaction:
+    default-timeout: 30s
+    rollback-on-commit-failure: true
+
+# Cấu hình SpringDoc
+springdoc:
+  api-docs:
+    path: /api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+    disable-swagger-default-url: true
+    operations-sorter: method
+    tags-sorter: alpha
+  show-actuator: false
+  default-produces-media-type: application/json
+  default-consumes-media-type: application/json
+  packages-to-scan: tch.com.identityservice.controller
+
+jwt:
+  signerKey: ${JWT_SECRET}
+  expiration: ${JWT_EXPIRATION}
+
+logging:
+  level:
+    root: INFO
+    org.springframework: INFO
+    org.springframework.security: DEBUG
+    org.springframework.web: DEBUG
+    org.springframework.web.servlet.mvc.method.annotation: TRACE
+    org.springframework.web.servlet.handler: TRACE
+    org.springframework.web.servlet.DispatcherServlet: TRACE
+    tch.com.identityservice: DEBUG
+    tch.com.identityservice.security: TRACE
+    tch.com.identityservice.controller: DEBUG
+
+app:
+  frontend:
+    url: ${FRONTEND_URL}
+  file-storage:
+    upload-dir: ${FILE_UPLOAD_DIR}
+    base-url: ${FILE_BASE_URL}
+
+# VNPay Configuration
+vnpay:
+  tmnCode: ${VNPAY_TMN_CODE}
+  secretKey: ${VNPAY_SECRET_KEY}
+  url: ${VNPAY_URL}
+  returnUrl: ${VNPAY_RETURN_URL}
+
+marketplace:
+  ebay:
+    app-id: ${EBAY_APP_ID}
+    cert-id: ${EBAY_CERT_ID}
+    dev-id: ${EBAY_DEV_ID}
+    sandbox-url: ${EBAY_SANDBOX_URL}
+    oauth-url: ${EBAY_OAUTH_URL}
+    ru-name: ${EBAY_RU_NAME}
+
+# OpenAI Configuration
+openai:
+  api:
+    key: ${OPENAI_API_KEY}
+    url: ${OPENAI_API_URL}

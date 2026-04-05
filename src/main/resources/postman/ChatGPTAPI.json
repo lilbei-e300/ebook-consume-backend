@@ -1,0 +1,218 @@
+{
+  "info": {
+    "_postman_id": "a1b2c3d4-e5f6-g7h8-i9j0-k1l2m3n4o5p6",
+    "name": "ChatGPT API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "chatgpt-api"
+  },
+  "item": [
+    {
+      "name": "Gửi tin nhắn đến ChatGPT",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}",
+            "description": "JWT token sau khi đăng nhập",
+            "type": "text"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"message\": \"Xin chào, bạn có thể giúp tôi tìm hiểu về nông nghiệp hữu cơ không?\",\n    \"conversationId\": \"optional-conversation-id\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{base_url}}/chat/send",
+          "host": ["{{base_url}}"],
+          "path": ["chat", "send"]
+        },
+        "description": "Gửi tin nhắn đến ChatGPT và nhận phản hồi"
+      },
+      "response": [
+        {
+          "name": "Phản hồi thành công",
+          "originalRequest": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"message\": \"Xin chào, bạn có thể giúp tôi tìm hiểu về nông nghiệp hữu cơ không?\",\n    \"conversationId\": \"optional-conversation-id\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/chat/send",
+              "host": ["{{base_url}}"],
+              "path": ["chat", "send"]
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "key": "openai-organization",
+              "value": "org-123456789",
+              "type": "text"
+            },
+            {
+              "key": "openai-processing-ms",
+              "value": "1234",
+              "type": "text"
+            },
+            {
+              "key": "openai-version",
+              "value": "2020-10-01",
+              "type": "text"
+            },
+            {
+              "key": "x-request-id",
+              "value": "req-123456789",
+              "type": "text"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"code\": 200,\n  \"message\": \"Gửi tin nhắn thành công\",\n  \"data\": {\n    \"message\": \"Tôi rất vui được giúp bạn tìm hiểu về nông nghiệp hữu cơ. Nông nghiệp hữu cơ là phương pháp canh tác không sử dụng hóa chất tổng hợp, thuốc trừ sâu, phân bón hóa học và các sinh vật biến đổi gen. Thay vào đó, nó tập trung vào việc sử dụng các phương pháp tự nhiên để duy trì độ phì nhiêu của đất và kiểm soát sâu bệnh.\\n\\nMột số nguyên tắc chính của nông nghiệp hữu cơ bao gồm:\\n1. Bảo vệ đất và nước\\n2. Sử dụng phân bón hữu cơ\\n3. Kiểm soát sâu bệnh bằng phương pháp tự nhiên\\n4. Đa dạng hóa cây trồng\\n5. Không sử dụng GMO\\n\\nBạn muốn tìm hiểu thêm về khía cạnh nào của nông nghiệp hữu cơ?\",\n    \"conversationId\": \"optional-conversation-id\",\n    \"timestamp\": \"2024-05-13T23:00:00\"\n  }\n}"
+        },
+        {
+          "name": "Lỗi xác thực",
+          "originalRequest": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"message\": \"Xin chào, bạn có thể giúp tôi không?\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/chat/send",
+              "host": ["{{base_url}}"],
+              "path": ["chat", "send"]
+            }
+          },
+          "status": "Unauthorized",
+          "code": 401,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"code\": 401,\n  \"message\": \"Unauthorized\",\n  \"data\": null\n}"
+        },
+        {
+          "name": "Lỗi dữ liệu không hợp lệ",
+          "originalRequest": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"message\": \"\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/chat/send",
+              "host": ["{{base_url}}"],
+              "path": ["chat", "send"]
+            }
+          },
+          "status": "Bad Request",
+          "code": 400,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"code\": 400,\n  \"message\": \"Nội dung tin nhắn không được để trống\",\n  \"data\": null\n}"
+        }
+      ]
+    }
+  ],
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "exec": [""]
+      }
+    },
+    {
+      "listen": "test",
+      "script": {
+        "type": "text/javascript",
+        "exec": [""]
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:8080/api/v1",
+      "type": "string"
+    },
+    {
+      "key": "token",
+      "value": "eyJhbGciOiJIUzUxMiJ9...",
+      "type": "string"
+    }
+  ]
+} 

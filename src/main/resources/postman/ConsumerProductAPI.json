@@ -1,0 +1,235 @@
+{
+  "info": {
+    "_postman_id": "a1b2c3d4-e5f6-7g8h-9i0j-1k2l3m4n5o6p",
+    "name": "Consumer Product API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "consumer-product-api"
+  },
+  "item": [
+    {
+      "name": "Tìm kiếm sản phẩm",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/products/search?keyword=gạo&category=Gạo&origin=Nam Định&minPrice=10000&maxPrice=200000&sortBy=price&sortDirection=asc&page=0&size=20",
+          "host": ["{{base_url}}"],
+          "path": ["products", "search"],
+          "query": [
+            {
+              "key": "keyword",
+              "value": "gạo",
+              "description": "Từ khóa tìm kiếm"
+            },
+            {
+              "key": "category",
+              "value": "Gạo",
+              "description": "Danh mục sản phẩm"
+            },
+            {
+              "key": "origin",
+              "value": "Nam Định",
+              "description": "Nguồn gốc sản phẩm"
+            },
+            {
+              "key": "minPrice",
+              "value": "10000",
+              "description": "Giá tối thiểu"
+            },
+            {
+              "key": "maxPrice",
+              "value": "200000",
+              "description": "Giá tối đa"
+            },
+            {
+              "key": "sortBy",
+              "value": "price",
+              "description": "Sắp xếp theo (price, name, createdAt)"
+            },
+            {
+              "key": "sortDirection",
+              "value": "asc",
+              "description": "Hướng sắp xếp (asc, desc)"
+            },
+            {
+              "key": "page",
+              "value": "0",
+              "description": "Trang hiện tại (bắt đầu từ 0)"
+            },
+            {
+              "key": "size",
+              "value": "20",
+              "description": "Số lượng sản phẩm mỗi trang"
+            }
+          ]
+        },
+        "description": "API tìm kiếm sản phẩm với nhiều tiêu chí"
+      },
+      "response": []
+    },
+    {
+      "name": "Xem chi tiết sản phẩm",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/products/1",
+          "host": ["{{base_url}}"],
+          "path": ["products", "1"]
+        },
+        "description": "Xem thông tin chi tiết của sản phẩm, bao gồm mô tả, giá, hình ảnh, đánh giá và thông tin nông dân"
+      },
+      "response": []
+    },
+    {
+      "name": "Xem chi tiết sản phẩm (đã đăng nhập)",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}",
+            "description": "JWT token sau khi đăng nhập",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/products/1",
+          "host": ["{{base_url}}"],
+          "path": ["products", "1"]
+        },
+        "description": "Xem thông tin chi tiết sản phẩm khi đã đăng nhập (sẽ ghi lại lịch sử xem để đề xuất sản phẩm tương tự sau này)"
+      },
+      "response": []
+    },
+    {
+      "name": "Lấy danh mục phổ biến",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/products/categories",
+          "host": ["{{base_url}}"],
+          "path": ["products", "categories"]
+        },
+        "description": "Lấy danh sách các danh mục sản phẩm phổ biến"
+      },
+      "response": []
+    },
+    {
+      "name": "Lấy sản phẩm gợi ý",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/products/suggested?limit=10",
+          "host": ["{{base_url}}"],
+          "path": ["products", "suggested"],
+          "query": [
+            {
+              "key": "limit",
+              "value": "10",
+              "description": "Số lượng sản phẩm tối đa"
+            }
+          ]
+        },
+        "description": "Lấy danh sách các sản phẩm gợi ý cho người dùng"
+      },
+      "response": []
+    },
+    {
+      "name": "Tìm kiếm sản phẩm (đã đăng nhập)",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}",
+            "description": "JWT token sau khi đăng nhập",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/products/search?keyword=trái cây&page=0&size=20",
+          "host": ["{{base_url}}"],
+          "path": ["products", "search"],
+          "query": [
+            {
+              "key": "keyword",
+              "value": "trái cây",
+              "description": "Từ khóa tìm kiếm"
+            },
+            {
+              "key": "page",
+              "value": "0",
+              "description": "Trang hiện tại (bắt đầu từ 0)"
+            },
+            {
+              "key": "size",
+              "value": "20",
+              "description": "Số lượng sản phẩm mỗi trang"
+            }
+          ]
+        },
+        "description": "Tìm kiếm sản phẩm khi người dùng đã đăng nhập"
+      },
+      "response": []
+    },
+    {
+      "name": "Lấy mã QR của sản phẩm",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/consumer/products/1/qr-code",
+          "host": ["{{base_url}}"],
+          "path": ["consumer", "products", "1", "qr-code"]
+        },
+        "description": "Lấy mã QR chứa thông tin chi tiết về sản phẩm, bao gồm thông tin nguồn gốc, quy trình sản xuất và chứng nhận"
+      },
+      "response": []
+    },
+    {
+      "name": "Truy xuất thông tin sản phẩm",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/consumer/products/track/1",
+          "host": ["{{base_url}}"],
+          "path": ["consumer", "products", "track", "1"]
+        },
+        "description": "Truy xuất thông tin chi tiết về nguồn gốc và quy trình sản xuất của sản phẩm"
+      },
+      "response": []
+    }
+  ],
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "exec": [""]
+      }
+    },
+    {
+      "listen": "test",
+      "script": {
+        "type": "text/javascript",
+        "exec": [""]
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:8080/api/v1",
+      "type": "string"
+    },
+    {
+      "key": "token",
+      "value": "eyJhbGciOiJIUzUxMiJ9...",
+      "type": "string"
+    }
+  ]
+} 

@@ -1,0 +1,352 @@
+{
+  "info": {
+    "name": "Admin Monitoring APIs",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Dashboard Summary",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/admin/monitoring/dashboard",
+          "host": ["{{base_url}}"],
+          "path": ["admin", "monitoring", "dashboard"]
+        }
+      },
+      "response": [
+        {
+          "name": "Dashboard Summary Response",
+          "originalRequest": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/admin/monitoring/dashboard"
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [],
+          "cookie": [],
+          "body": "{\n  \"salesSummary\": {\n    \"totalRevenue\": 15720000,\n    \"revenueGrowth\": 5.2,\n    \"totalOrders\": 342,\n    \"orderGrowth\": 4.7,\n    \"averageOrderValue\": 45964.91\n  },\n  \"userSummary\": {\n    \"totalUsers\": 2500,\n    \"newUsers\": 125,\n    \"activeUsers\": 820,\n    \"farmerCount\": 380,\n    \"consumerCount\": 1950,\n    \"transporterCount\": 170\n  },\n  \"productSummary\": {\n    \"totalProducts\": 950,\n    \"newProducts\": 42,\n    \"pendingProducts\": 15,\n    \"approvedProducts\": 890,\n    \"rejectedProducts\": 45\n  },\n  \"performanceSummary\": {\n    \"averageResponseTime\": 187.5,\n    \"errorRate\": 0.8,\n    \"systemStatus\": \"normal\"\n  },\n  \"alerts\": [\n    {\n      \"type\": \"warning\",\n      \"message\": \"Phát hiện sự gia tăng đột biến về số lượng truy cập từ khu vực miền Nam\",\n      \"timestamp\": \"2023-11-10T08:25:32\",\n      \"priority\": \"medium\"\n    },\n    {\n      \"type\": \"info\",\n      \"message\": \"Cập nhật hệ thống được lên lịch vào ngày 15/11/2023\",\n      \"timestamp\": \"2023-11-08T14:10:15\",\n      \"priority\": \"low\"\n    }\n  ]\n}"
+        }
+      ]
+    },
+    {
+      "name": "Sales Report",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}",
+            "type": "text"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"startDate\": \"2023-10-01\",\n  \"endDate\": \"2023-10-31\",\n  \"period\": \"day\",\n  \"region\": \"all\",\n  \"category\": \"all\"\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/admin/monitoring/sales",
+          "host": ["{{base_url}}"],
+          "path": ["admin", "monitoring", "sales"]
+        }
+      },
+      "response": [
+        {
+          "name": "Sales Report Response",
+          "originalRequest": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"startDate\": \"2023-10-01\",\n  \"endDate\": \"2023-10-31\",\n  \"period\": \"day\",\n  \"region\": \"all\",\n  \"category\": \"all\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/admin/monitoring/sales"
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [],
+          "cookie": [],
+          "body": "{\n  \"totalRevenue\": 8650000,\n  \"totalOrders\": 189,\n  \"totalProductsSold\": 423,\n  \"averageOrderValue\": 45767.19,\n  \"timeSeriesData\": [\n    {\n      \"label\": \"01/10/2023\",\n      \"revenue\": 285000,\n      \"orderCount\": 6\n    },\n    {\n      \"label\": \"02/10/2023\",\n      \"revenue\": 310000,\n      \"orderCount\": 7\n    },\n    {\n      \"label\": \"03/10/2023\",\n      \"revenue\": 298000,\n      \"orderCount\": 6\n    },\n    {\n      \"label\": \"04/10/2023\",\n      \"revenue\": 267000,\n      \"orderCount\": 5\n    },\n    {\n      \"label\": \"05/10/2023\",\n      \"revenue\": 315000,\n      \"orderCount\": 7\n    }\n  ],\n  \"regionData\": [\n    {\n      \"region\": \"Miền Bắc\",\n      \"revenue\": 2950000,\n      \"orderCount\": 65\n    },\n    {\n      \"region\": \"Miền Trung\",\n      \"revenue\": 2370000,\n      \"orderCount\": 52\n    },\n    {\n      \"region\": \"Miền Nam\",\n      \"revenue\": 3330000,\n      \"orderCount\": 72\n    }\n  ]\n}"
+        }
+      ]
+    },
+    {
+      "name": "Order Report",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}",
+            "type": "text"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"startDate\": \"2023-10-01\",\n  \"endDate\": \"2023-10-31\",\n  \"period\": \"day\",\n  \"region\": \"all\"\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/admin/monitoring/orders",
+          "host": ["{{base_url}}"],
+          "path": ["admin", "monitoring", "orders"]
+        }
+      },
+      "response": [
+        {
+          "name": "Order Report Response",
+          "originalRequest": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"startDate\": \"2023-10-01\",\n  \"endDate\": \"2023-10-31\",\n  \"period\": \"day\",\n  \"region\": \"all\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/admin/monitoring/orders"
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [],
+          "cookie": [],
+          "body": "{\n  \"totalOrders\": 189,\n  \"completedOrders\": 152,\n  \"processingOrders\": 28,\n  \"cancelledOrders\": 9,\n  \"completionRate\": 80.42,\n  \"cancellationRate\": 4.76,\n  \"timeSeriesData\": [\n    {\n      \"label\": \"01/10/2023\",\n      \"orderCount\": 6,\n      \"completedCount\": 5,\n      \"processingCount\": 1,\n      \"cancelledCount\": 0\n    },\n    {\n      \"label\": \"02/10/2023\",\n      \"orderCount\": 7,\n      \"completedCount\": 6,\n      \"processingCount\": 1,\n      \"cancelledCount\": 0\n    },\n    {\n      \"label\": \"03/10/2023\",\n      \"orderCount\": 6,\n      \"completedCount\": 4,\n      \"processingCount\": 1,\n      \"cancelledCount\": 1\n    },\n    {\n      \"label\": \"04/10/2023\",\n      \"orderCount\": 5,\n      \"completedCount\": 4,\n      \"processingCount\": 1,\n      \"cancelledCount\": 0\n    },\n    {\n      \"label\": \"05/10/2023\",\n      \"orderCount\": 7,\n      \"completedCount\": 5,\n      \"processingCount\": 1,\n      \"cancelledCount\": 1\n    }\n  ],\n  \"statusData\": [\n    {\n      \"status\": \"Đã hoàn thành\",\n      \"count\": 152,\n      \"percentage\": 80.42\n    },\n    {\n      \"status\": \"Đang xử lý\",\n      \"count\": 28,\n      \"percentage\": 14.82\n    },\n    {\n      \"status\": \"Đã hủy\",\n      \"count\": 9,\n      \"percentage\": 4.76\n    }\n  ]\n}"
+        }
+      ]
+    },
+    {
+      "name": "Market Trends",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}",
+            "type": "text"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"startDate\": \"2023-10-01\",\n  \"endDate\": \"2023-10-31\",\n  \"period\": \"day\",\n  \"category\": \"all\"\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/admin/monitoring/market-trends",
+          "host": ["{{base_url}}"],
+          "path": ["admin", "monitoring", "market-trends"]
+        }
+      },
+      "response": [
+        {
+          "name": "Market Trends Response",
+          "originalRequest": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"startDate\": \"2023-10-01\",\n  \"endDate\": \"2023-10-31\",\n  \"period\": \"day\",\n  \"category\": \"all\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/admin/monitoring/market-trends"
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [],
+          "cookie": [],
+          "body": "{\n  \"topProducts\": [\n    {\n      \"productId\": 45,\n      \"productName\": \"Cam Sành Hòa Bình\",\n      \"salesVolume\": 125,\n      \"revenue\": 3125000,\n      \"growth\": 8.5\n    },\n    {\n      \"productId\": 23,\n      \"productName\": \"Xoài cát Hòa Lộc\",\n      \"salesVolume\": 98,\n      \"revenue\": 2940000,\n      \"growth\": 6.2\n    },\n    {\n      \"productId\": 78,\n      \"productName\": \"Thanh Long Bình Thuận\",\n      \"salesVolume\": 87,\n      \"revenue\": 1740000,\n      \"growth\": 5.7\n    },\n    {\n      \"productId\": 12,\n      \"productName\": \"Bưởi Da Xanh\",\n      \"salesVolume\": 72,\n      \"revenue\": 1650000,\n      \"growth\": 3.8\n    },\n    {\n      \"productId\": 56,\n      \"productName\": \"Nhãn Hưng Yên\",\n      \"salesVolume\": 65,\n      \"revenue\": 1300000,\n      \"growth\": 2.4\n    }\n  ],\n  \"seasonalTrends\": [\n    {\n      \"season\": \"Thu\",\n      \"topCategories\": [\n        { \"category\": \"Trái cây\", \"growth\": 7.5 },\n        { \"category\": \"Rau củ\", \"growth\": 5.2 },\n        { \"category\": \"Thảo mộc\", \"growth\": 3.1 }\n      ],\n      \"demandIndex\": 8.2\n    },\n    {\n      \"season\": \"Đông\",\n      \"topCategories\": [\n        { \"category\": \"Rau củ\", \"growth\": 6.8 },\n        { \"category\": \"Trái cây\", \"growth\": 4.1 },\n        { \"category\": \"Hạt giống\", \"growth\": 2.5 }\n      ],\n      \"demandIndex\": 7.5\n    }\n  ],\n  \"categoryTrends\": [\n    {\n      \"category\": \"Trái cây\",\n      \"salesVolume\": 542,\n      \"revenue\": 12450000,\n      \"growth\": 6.8,\n      \"marketShare\": 36.5\n    },\n    {\n      \"category\": \"Rau củ\",\n      \"salesVolume\": 478,\n      \"revenue\": 9560000,\n      \"growth\": 5.3,\n      \"marketShare\": 28.2\n    },\n    {\n      \"category\": \"Thảo mộc\",\n      \"salesVolume\": 215,\n      \"revenue\": 4300000,\n      \"growth\": 3.7,\n      \"marketShare\": 12.6\n    },\n    {\n      \"category\": \"Hạt giống\",\n      \"salesVolume\": 198,\n      \"revenue\": 3960000,\n      \"growth\": 2.9,\n      \"marketShare\": 11.7\n    },\n    {\n      \"category\": \"Mật ong\",\n      \"salesVolume\": 112,\n      \"revenue\": 3745000,\n      \"growth\": 4.2,\n      \"marketShare\": 11.0\n    }\n  ],\n  \"forecasts\": [\n    {\n      \"period\": \"Tháng 11/2023\",\n      \"estimatedRevenue\": 9150000,\n      \"growthRate\": 5.8,\n      \"confidence\": 0.85\n    },\n    {\n      \"period\": \"Tháng 12/2023\",\n      \"estimatedRevenue\": 10250000,\n      \"growthRate\": 12.0,\n      \"confidence\": 0.78\n    },\n    {\n      \"period\": \"Quý 1/2024\",\n      \"estimatedRevenue\": 28500000,\n      \"growthRate\": 8.5,\n      \"confidence\": 0.72\n    }\n  ]\n}"
+        }
+      ]
+    },
+    {
+      "name": "System Performance",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}",
+            "type": "text"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"startDate\": \"2023-10-01\",\n  \"endDate\": \"2023-10-31\",\n  \"period\": \"day\"\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/admin/monitoring/performance",
+          "host": ["{{base_url}}"],
+          "path": ["admin", "monitoring", "performance"]
+        }
+      },
+      "response": [
+        {
+          "name": "System Performance Response",
+          "originalRequest": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"startDate\": \"2023-10-01\",\n  \"endDate\": \"2023-10-31\",\n  \"period\": \"day\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/admin/monitoring/performance"
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [],
+          "cookie": [],
+          "body": "{\n  \"averageResponseTime\": 187.5,\n  \"errorRate\": 0.8,\n  \"cpuUsage\": 45.3,\n  \"memoryUsage\": 72.8,\n  \"activeUsers\": 85,\n  \"activeSessions\": 132,\n  \"timeSeriesData\": [\n    {\n      \"label\": \"01/10/2023\",\n      \"responseTime\": 190.2,\n      \"errorRate\": 0.7,\n      \"cpuUsage\": 44.5,\n      \"memoryUsage\": 71.2,\n      \"activeUsers\": 82\n    },\n    {\n      \"label\": \"02/10/2023\",\n      \"responseTime\": 185.7,\n      \"errorRate\": 0.6,\n      \"cpuUsage\": 43.8,\n      \"memoryUsage\": 70.5,\n      \"activeUsers\": 78\n    },\n    {\n      \"label\": \"03/10/2023\",\n      \"responseTime\": 192.3,\n      \"errorRate\": 0.9,\n      \"cpuUsage\": 46.2,\n      \"memoryUsage\": 73.8,\n      \"activeUsers\": 90\n    },\n    {\n      \"label\": \"04/10/2023\",\n      \"responseTime\": 184.8,\n      \"errorRate\": 0.7,\n      \"cpuUsage\": 42.5,\n      \"memoryUsage\": 69.2,\n      \"activeUsers\": 75\n    },\n    {\n      \"label\": \"05/10/2023\",\n      \"responseTime\": 188.4,\n      \"errorRate\": 0.8,\n      \"cpuUsage\": 45.7,\n      \"memoryUsage\": 72.4,\n      \"activeUsers\": 87\n    }\n  ],\n  \"errorStatistics\": [\n    {\n      \"errorType\": \"API Timeout\",\n      \"count\": 25,\n      \"percentage\": 35.7\n    },\n    {\n      \"errorType\": \"Database Connection\",\n      \"count\": 18,\n      \"percentage\": 25.7\n    },\n    {\n      \"errorType\": \"Authentication\",\n      \"count\": 15,\n      \"percentage\": 21.4\n    },\n    {\n      \"errorType\": \"Validation\",\n      \"count\": 12,\n      \"percentage\": 17.2\n    }\n  ]\n}"
+        }
+      ]
+    },
+    {
+      "name": "Export Sales Report",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}",
+            "type": "text"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"startDate\": \"2023-10-01\",\n  \"endDate\": \"2023-10-31\",\n  \"period\": \"day\",\n  \"region\": \"all\",\n  \"category\": \"all\"\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/admin/monitoring/export/sales?format=pdf",
+          "host": ["{{base_url}}"],
+          "path": ["admin", "monitoring", "export", "sales"],
+          "query": [
+            {
+              "key": "format",
+              "value": "pdf"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Export Order Report",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}",
+            "type": "text"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"startDate\": \"2023-10-01\",\n  \"endDate\": \"2023-10-31\",\n  \"period\": \"day\",\n  \"region\": \"all\"\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/admin/monitoring/export/orders?format=excel",
+          "host": ["{{base_url}}"],
+          "path": ["admin", "monitoring", "export", "orders"],
+          "query": [
+            {
+              "key": "format",
+              "value": "excel"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Export Market Trends",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}",
+            "type": "text"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"startDate\": \"2023-10-01\",\n  \"endDate\": \"2023-10-31\",\n  \"period\": \"day\",\n  \"category\": \"all\"\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/admin/monitoring/export/market-trends?format=pdf",
+          "host": ["{{base_url}}"],
+          "path": ["admin", "monitoring", "export", "market-trends"],
+          "query": [
+            {
+              "key": "format",
+              "value": "pdf"
+            }
+          ]
+        }
+      },
+      "response": []
+    }
+  ],
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:8080/api/v1"
+    },
+    {
+      "key": "token",
+      "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9..."
+    }
+  ]
+} 

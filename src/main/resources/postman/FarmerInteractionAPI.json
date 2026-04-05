@@ -1,0 +1,258 @@
+{
+	"info": {
+		"_postman_id": "b5e8f9d2-3c4a-4b5d-8e6f-7a8b9c0d1e2f",
+		"name": "Tương tác với nông dân",
+		"description": "API cho usecase tương tác với nông dân",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "Gửi tin nhắn cho nông dân",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "Bearer {{token}}",
+						"type": "text"
+					},
+					{
+						"key": "Content-Type",
+						"value": "application/json",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"content\": \"Xin chào, tôi muốn hỏi về sản phẩm của bạn\",\n    \"attachmentUrls\": [\n        \"https://example.com/image1.jpg\"\n    ]\n}"
+				},
+				"url": {
+					"raw": "{{base_url}}/consumer/farmers/1/messages",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"consumer",
+						"farmers",
+						"1",
+						"messages"
+					]
+				},
+				"description": "Gửi tin nhắn cho nông dân"
+			},
+			"response": [
+				{
+					"name": "Success",
+					"originalRequest": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"content\": \"Xin chào, tôi muốn hỏi về sản phẩm của bạn\",\n    \"attachmentUrls\": [\n        \"https://example.com/image1.jpg\"\n    ]\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/consumer/farmers/1/messages"
+						}
+					},
+					"status": "OK",
+					"code": 200,
+					"_postman_previewlanguage": "json",
+					"header": [],
+					"cookie": [],
+					"body": "{\n    \"id\": 1,\n    \"senderId\": 1,\n    \"senderName\": \"Nguyễn Văn A\",\n    \"senderAvatar\": \"https://example.com/avatar1.jpg\",\n    \"farmerId\": 1,\n    \"farmerName\": \"Trần Văn B\",\n    \"farmerAvatar\": \"https://example.com/avatar2.jpg\",\n    \"content\": \"Xin chào, tôi muốn hỏi về sản phẩm của bạn\",\n    \"attachmentUrls\": [\n        \"https://example.com/image1.jpg\"\n    ],\n    \"isRead\": false,\n    \"createdAt\": \"2024-03-20T10:00:00\"\n}"
+				}
+			]
+		},
+		{
+			"name": "Xem cuộc trò chuyện với nông dân",
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "Bearer {{token}}",
+						"type": "text"
+					}
+				],
+				"url": {
+					"raw": "{{base_url}}/consumer/farmers/1/messages?page=0&size=20",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"consumer",
+						"farmers",
+						"1",
+						"messages"
+					],
+					"query": [
+						{
+							"key": "page",
+							"value": "0"
+						},
+						{
+							"key": "size",
+							"value": "20"
+						}
+					]
+				},
+				"description": "Xem danh sách tin nhắn trao đổi với nông dân"
+			},
+			"response": [
+				{
+					"name": "Success",
+					"originalRequest": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/consumer/farmers/1/messages?page=0&size=20"
+						}
+					},
+					"status": "OK",
+					"code": 200,
+					"_postman_previewlanguage": "json",
+					"header": [],
+					"cookie": [],
+					"body": "{\n    \"content\": [\n        {\n            \"id\": 1,\n            \"senderId\": 1,\n            \"senderName\": \"Nguyễn Văn A\",\n            \"senderAvatar\": \"https://example.com/avatar1.jpg\",\n            \"farmerId\": 1,\n            \"farmerName\": \"Trần Văn B\",\n            \"farmerAvatar\": \"https://example.com/avatar2.jpg\",\n            \"content\": \"Xin chào, tôi muốn hỏi về sản phẩm của bạn\",\n            \"attachmentUrls\": [\n                \"https://example.com/image1.jpg\"\n            ],\n            \"isRead\": false,\n            \"createdAt\": \"2024-03-20T10:00:00\"\n        }\n    ],\n    \"totalElements\": 1,\n    \"totalPages\": 1,\n    \"size\": 20,\n    \"number\": 0\n}"
+				}
+			]
+		},
+		{
+			"name": "Xem thông tin nông dân",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{base_url}}/consumer/farmers/1",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"consumer",
+						"farmers",
+						"1"
+					]
+				},
+				"description": "Xem thông tin chi tiết của nông dân"
+			},
+			"response": [
+				{
+					"name": "Success",
+					"originalRequest": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/consumer/farmers/1"
+						}
+					},
+					"status": "OK",
+					"code": 200,
+					"_postman_previewlanguage": "json",
+					"header": [],
+					"cookie": [],
+					"body": "{\n    \"id\": 1,\n    \"fullName\": \"Trần Văn B\",\n    \"avatarUrl\": \"https://example.com/avatar2.jpg\",\n    \"farmName\": \"Nông trại B\",\n    \"farmAddress\": \"123 Đường ABC, Quận XYZ, TP.HCM\",\n    \"farmDescription\": \"Chuyên cung cấp rau sạch, trái cây tươi\",\n    \"isVerified\": true,\n    \"allowInteraction\": true\n}"
+				}
+			]
+		},
+		{
+			"name": "Xem số tin nhắn chưa đọc",
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "Bearer {{token}}",
+						"type": "text"
+					}
+				],
+				"url": {
+					"raw": "{{base_url}}/consumer/farmers/1/messages/unread",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"consumer",
+						"farmers",
+						"1",
+						"messages",
+						"unread"
+					]
+				},
+				"description": "Xem số lượng tin nhắn chưa đọc từ nông dân"
+			},
+			"response": [
+				{
+					"name": "Success",
+					"originalRequest": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/consumer/farmers/1/messages/unread"
+						}
+					},
+					"status": "OK",
+					"code": 200,
+					"_postman_previewlanguage": "json",
+					"header": [],
+					"cookie": [],
+					"body": "2"
+				}
+			]
+		},
+		{
+			"name": "Đánh dấu tin nhắn đã đọc",
+			"request": {
+				"method": "PUT",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "Bearer {{token}}",
+						"type": "text"
+					}
+				],
+				"url": {
+					"raw": "{{base_url}}/consumer/farmers/1/messages/read",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"consumer",
+						"farmers",
+						"1",
+						"messages",
+						"read"
+					]
+				},
+				"description": "Đánh dấu tất cả tin nhắn từ nông dân là đã đọc"
+			},
+			"response": [
+				{
+					"name": "Success",
+					"originalRequest": {
+						"method": "PUT",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/consumer/farmers/1/messages/read"
+						}
+					},
+					"status": "OK",
+					"code": 200,
+					"_postman_previewlanguage": "json",
+					"header": [],
+					"cookie": [],
+					"body": ""
+				}
+			]
+		}
+	],
+	"variable": [
+		{
+			"key": "base_url",
+			"value": "http://localhost:8080/api/v1"
+		},
+		{
+			"key": "token",
+			"value": "your_jwt_token_here"
+		}
+	]
+} 

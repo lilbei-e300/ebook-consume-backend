@@ -1,0 +1,507 @@
+{
+  "info": {
+    "name": "Farmer Order Tracking APIs",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Lấy danh sách đơn hàng",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/farmer/orders?orderCode=&status=&isHistory=false&keyword=&page=0&size=10",
+          "host": ["{{base_url}}"],
+          "path": ["farmer", "orders"],
+          "query": [
+            {
+              "key": "orderCode",
+              "value": "",
+              "description": "Mã đơn hàng cần tìm"
+            },
+            {
+              "key": "status",
+              "value": "",
+              "description": "Trạng thái đơn hàng (pending, confirmed, shipping, delivered, cancelled)"
+            },
+            {
+              "key": "isHistory",
+              "value": "false",
+              "description": "Lấy đơn hàng lịch sử (true) hay đơn hàng đang xử lý (false)"
+            },
+            {
+              "key": "keyword",
+              "value": "",
+              "description": "Từ khóa tìm kiếm (tên người tiêu dùng)"
+            },
+            {
+              "key": "page",
+              "value": "0",
+              "description": "Số trang (bắt đầu từ 0)"
+            },
+            {
+              "key": "size",
+              "value": "10",
+              "description": "Số lượng kết quả trên mỗi trang"
+            }
+          ]
+        }
+      },
+      "response": [
+        {
+          "name": "Thành công",
+          "originalRequest": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}/farmer/orders?orderCode=&status=&isHistory=false&keyword=&page=0&size=10"
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "body": {
+            "code": 200,
+            "message": "Lấy danh sách đơn hàng thành công",
+            "data": {
+              "totalPages": 1,
+              "totalElements": 3,
+              "currentPage": 0,
+              "pageSize": 10,
+              "orders": [
+                {
+                  "id": 1,
+                  "orderCode": "ORD000001",
+                  "consumerName": "Nguyễn Văn A",
+                  "totalAmount": 150000,
+                  "status": "shipping",
+                  "createdAt": "2025-04-01T10:30:00",
+                  "updatedAt": "2025-04-05T15:30:00",
+                  "totalItems": 2,
+                  "latestTransportStatus": "shipping"
+                },
+                {
+                  "id": 2,
+                  "orderCode": "ORD000002",
+                  "consumerName": "Trần Thị B",
+                  "totalAmount": 250000,
+                  "status": "confirmed",
+                  "createdAt": "2025-04-03T14:20:00",
+                  "updatedAt": "2025-04-03T15:45:00",
+                  "totalItems": 3,
+                  "latestTransportStatus": null
+                },
+                {
+                  "id": 3,
+                  "orderCode": "ORD000003",
+                  "consumerName": "Lê Văn C",
+                  "totalAmount": 180000,
+                  "status": "pending",
+                  "createdAt": "2025-04-05T09:15:00",
+                  "updatedAt": "2025-04-05T09:15:00",
+                  "totalItems": 1,
+                  "latestTransportStatus": null
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Lấy lịch sử đơn hàng",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/farmer/orders?isHistory=true&page=0&size=10",
+          "host": ["{{base_url}}"],
+          "path": ["farmer", "orders"],
+          "query": [
+            {
+              "key": "isHistory",
+              "value": "true",
+              "description": "Lấy đơn hàng lịch sử (true) hay đơn hàng đang xử lý (false)"
+            },
+            {
+              "key": "page",
+              "value": "0",
+              "description": "Số trang (bắt đầu từ 0)"
+            },
+            {
+              "key": "size",
+              "value": "10",
+              "description": "Số lượng kết quả trên mỗi trang"
+            }
+          ]
+        }
+      },
+      "response": [
+        {
+          "name": "Thành công",
+          "originalRequest": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}/farmer/orders?isHistory=true&page=0&size=10"
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "body": {
+            "code": 200,
+            "message": "Lấy danh sách đơn hàng thành công",
+            "data": {
+              "totalPages": 1,
+              "totalElements": 2,
+              "currentPage": 0,
+              "pageSize": 10,
+              "orders": [
+                {
+                  "id": 4,
+                  "orderCode": "ORD000004",
+                  "consumerName": "Phạm Thị D",
+                  "totalAmount": 120000,
+                  "status": "completed",
+                  "createdAt": "2025-03-25T11:30:00",
+                  "updatedAt": "2025-03-28T16:20:00",
+                  "totalItems": 2,
+                  "latestTransportStatus": "delivered"
+                },
+                {
+                  "id": 5,
+                  "orderCode": "ORD000005",
+                  "consumerName": "Hoàng Văn E",
+                  "totalAmount": 350000,
+                  "status": "cancelled",
+                  "createdAt": "2025-03-26T09:45:00",
+                  "updatedAt": "2025-03-26T14:30:00",
+                  "totalItems": 4,
+                  "latestTransportStatus": null
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Lấy chi tiết đơn hàng",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/farmer/orders/1",
+          "host": ["{{base_url}}"],
+          "path": ["farmer", "orders", "1"]
+        }
+      },
+      "response": [
+        {
+          "name": "Thành công",
+          "originalRequest": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}/farmer/orders/1"
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "body": {
+            "code": 200,
+            "message": "Lấy thông tin chi tiết đơn hàng thành công",
+            "data": {
+              "id": 1,
+              "orderCode": "ORD000001",
+              "consumerName": "Nguyễn Văn A",
+              "consumerEmail": "nguyen.van.a@example.com",
+              "consumerPhone": "0987654321",
+              "totalAmount": 150000,
+              "status": "shipping",
+              "shippingAddress": "123 Đường ABC, Quận 1, TP.HCM",
+              "phone": "0987654321",
+              "items": [
+                {
+                  "id": 1,
+                  "productId": 101,
+                  "productName": "Rau muống hữu cơ",
+                  "productImageUrl": "https://example.com/images/rau-muong-1.jpg",
+                  "quantity": 2,
+                  "price": 15000,
+                  "subTotal": 30000
+                },
+                {
+                  "id": 2,
+                  "productId": 102,
+                  "productName": "Cà chua bi",
+                  "productImageUrl": "https://example.com/images/ca-chua-1.jpg",
+                  "quantity": 3,
+                  "price": 40000,
+                  "subTotal": 120000
+                }
+              ],
+              "transportUpdates": [
+                {
+                  "id": 1,
+                  "transporterName": "Công ty Vận chuyển XYZ",
+                  "transporterPhone": "0987123456",
+                  "status": "shipping",
+                  "updateTime": "2025-04-05T10:30:00",
+                  "issueDescription": null,
+                  "issueImages": null
+                }
+              ],
+              "createdAt": "2025-04-01T10:30:00",
+              "updatedAt": "2025-04-05T15:30:00",
+              "canConfirmDelivery": false
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Lấy thông tin vận chuyển của đơn hàng",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/farmer/orders/1/transport",
+          "host": ["{{base_url}}"],
+          "path": ["farmer", "orders", "1", "transport"]
+        }
+      },
+      "response": [
+        {
+          "name": "Thành công",
+          "originalRequest": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}/farmer/orders/1/transport"
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "body": {
+            "code": 200,
+            "message": "Lấy thông tin vận chuyển đơn hàng thành công",
+            "data": {
+              "id": 1,
+              "orderCode": "ORD000001",
+              "consumerName": "Nguyễn Văn A",
+              "consumerEmail": "nguyen.van.a@example.com",
+              "consumerPhone": "0987654321",
+              "totalAmount": 150000,
+              "status": "shipping",
+              "shippingAddress": "123 Đường ABC, Quận 1, TP.HCM",
+              "phone": "0987654321",
+              "items": [
+                {
+                  "id": 1,
+                  "productId": 101,
+                  "productName": "Rau muống hữu cơ",
+                  "productImageUrl": "https://example.com/images/rau-muong-1.jpg",
+                  "quantity": 2,
+                  "price": 15000,
+                  "subTotal": 30000
+                },
+                {
+                  "id": 2,
+                  "productId": 102,
+                  "productName": "Cà chua bi",
+                  "productImageUrl": "https://example.com/images/ca-chua-1.jpg",
+                  "quantity": 3,
+                  "price": 40000,
+                  "subTotal": 120000
+                }
+              ],
+              "transportUpdates": [
+                {
+                  "id": 1,
+                  "transporterName": "Công ty Vận chuyển XYZ",
+                  "transporterPhone": "0987123456",
+                  "status": "shipping",
+                  "updateTime": "2025-04-05T10:30:00",
+                  "issueDescription": null,
+                  "issueImages": null
+                }
+              ],
+              "createdAt": "2025-04-01T10:30:00",
+              "updatedAt": "2025-04-05T15:30:00",
+              "canConfirmDelivery": false
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Xác nhận đơn hàng đã giao thành công",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}",
+            "type": "text"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/farmer/orders/confirm-delivery",
+          "host": ["{{base_url}}"],
+          "path": ["farmer", "orders", "confirm-delivery"]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"orderId\": 1,\n  \"note\": \"Xác nhận đã nhận được hàng, chất lượng tốt\"\n}"
+        }
+      },
+      "response": [
+        {
+          "name": "Thành công",
+          "originalRequest": {
+            "method": "POST",
+            "url": {
+              "raw": "{{base_url}}/farmer/orders/confirm-delivery"
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "body": {
+            "code": 200,
+            "message": "Xác nhận giao hàng thành công",
+            "data": {
+              "id": 1,
+              "orderCode": "ORD000001",
+              "consumerName": "Nguyễn Văn A",
+              "consumerEmail": "nguyen.van.a@example.com",
+              "consumerPhone": "0987654321",
+              "totalAmount": 150000,
+              "status": "completed",
+              "shippingAddress": "123 Đường ABC, Quận 1, TP.HCM",
+              "phone": "0987654321",
+              "items": [
+                {
+                  "id": 1,
+                  "productId": 101,
+                  "productName": "Rau muống hữu cơ",
+                  "productImageUrl": "https://example.com/images/rau-muong-1.jpg",
+                  "quantity": 2,
+                  "price": 15000,
+                  "subTotal": 30000
+                },
+                {
+                  "id": 2,
+                  "productId": 102,
+                  "productName": "Cà chua bi",
+                  "productImageUrl": "https://example.com/images/ca-chua-1.jpg",
+                  "quantity": 3,
+                  "price": 40000,
+                  "subTotal": 120000
+                }
+              ],
+              "transportUpdates": [
+                {
+                  "id": 1,
+                  "transporterName": "Công ty Vận chuyển XYZ",
+                  "transporterPhone": "0987123456",
+                  "status": "delivered",
+                  "updateTime": "2025-04-05T10:30:00",
+                  "issueDescription": null,
+                  "issueImages": null
+                }
+              ],
+              "createdAt": "2025-04-01T10:30:00",
+              "updatedAt": "2025-04-05T17:45:00",
+              "canConfirmDelivery": false
+            }
+          }
+        },
+        {
+          "name": "Thất bại - Đơn hàng chưa được giao",
+          "originalRequest": {
+            "method": "POST",
+            "url": {
+              "raw": "{{base_url}}/farmer/orders/confirm-delivery"
+            }
+          },
+          "status": "Bad Request",
+          "code": 400,
+          "body": {
+            "code": 400,
+            "message": "Đơn hàng chưa được giao, không thể xác nhận",
+            "data": null
+          }
+        }
+      ]
+    },
+    {
+      "name": "Lấy số lượng đơn hàng theo trạng thái",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/farmer/orders/counts",
+          "host": ["{{base_url}}"],
+          "path": ["farmer", "orders", "counts"]
+        }
+      },
+      "response": [
+        {
+          "name": "Thành công",
+          "originalRequest": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}/farmer/orders/counts"
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "body": {
+            "code": 200,
+            "message": "Lấy số lượng đơn hàng theo trạng thái thành công",
+            "data": {
+              "pendingCount": 3,
+              "confirmedCount": 1,
+              "shippingCount": 2,
+              "deliveredCount": 1,
+              "completedCount": 10,
+              "cancelledCount": 2,
+              "totalCount": 19
+            }
+          }
+        }
+      ]
+    }
+  ]
+} 

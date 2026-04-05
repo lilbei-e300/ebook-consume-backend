@@ -1,0 +1,220 @@
+{
+  "info": {
+    "name": "Farmer Trace Origin APIs",
+    "description": "APIs cho phần truy xuất nguồn gốc của farmer",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Thêm thông tin nguồn gốc sản phẩm",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}",
+            "type": "text"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/v1/farmer/products/{{productId}}/origin",
+          "host": ["{{base_url}}"],
+          "path": ["api", "v1", "farmer", "products", "{{productId}}", "origin"]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"farmingArea\": \"Vườn rau hữu cơ số 1\",\n    \"certification\": \"Hữu cơ USDA\",\n    \"plantingDate\": \"2024-01-15\",\n    \"harvestDate\": \"2024-03-15\",\n    \"farmingMethod\": \"Canh tác hữu cơ, không sử dụng thuốc bảo vệ thực vật\",\n    \"storageMethod\": \"Bảo quản trong kho lạnh 4-8°C\",\n    \"images\": [\n        \"https://example.com/images/farm1.jpg\",\n        \"https://example.com/images/farm2.jpg\"\n    ]\n}"
+        }
+      },
+      "response": [
+        {
+          "name": "Success Response",
+          "originalRequest": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"farmingArea\": \"Vườn rau hữu cơ số 1\",\n    \"certification\": \"Hữu cơ USDA\",\n    \"plantingDate\": \"2024-01-15\",\n    \"harvestDate\": \"2024-03-15\",\n    \"farmingMethod\": \"Canh tác hữu cơ, không sử dụng thuốc bảo vệ thực vật\",\n    \"storageMethod\": \"Bảo quản trong kho lạnh 4-8°C\",\n    \"images\": [\n        \"https://example.com/images/farm1.jpg\",\n        \"https://example.com/images/farm2.jpg\"\n    ]\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/v1/farmer/products/{{productId}}/origin",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "farmer", "products", "{{productId}}", "origin"]
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "{\n    \"success\": true,\n    \"message\": \"Thêm thông tin nguồn gốc thành công\",\n    \"data\": {\n        \"productId\": \"{{productId}}\",\n        \"farmingArea\": \"Vườn rau hữu cơ số 1\",\n        \"certification\": \"Hữu cơ USDA\",\n        \"plantingDate\": \"2024-01-15\",\n        \"harvestDate\": \"2024-03-15\",\n        \"farmingMethod\": \"Canh tác hữu cơ, không sử dụng thuốc bảo vệ thực vật\",\n        \"storageMethod\": \"Bảo quản trong kho lạnh 4-8°C\",\n        \"images\": [\n            \"https://example.com/images/farm1.jpg\",\n            \"https://example.com/images/farm2.jpg\"\n        ]\n    }\n}"
+        }
+      ]
+    },
+    {
+      "name": "Thêm giai đoạn hành trình sản phẩm",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}",
+            "type": "text"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/v1/farmer/products/{{productId}}/journey",
+          "host": ["{{base_url}}"],
+          "path": ["api", "v1", "farmer", "products", "{{productId}}", "journey"]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"stage\": \"Trồng trọt\",\n    \"description\": \"Gieo hạt và chăm sóc ban đầu\",\n    \"timestamp\": \"2024-01-15T08:00:00\",\n    \"location\": \"Vườn rau hữu cơ số 1\",\n    \"images\": [\n        \"https://example.com/images/planting1.jpg\",\n        \"https://example.com/images/planting2.jpg\"\n    ]\n}"
+        }
+      },
+      "response": [
+        {
+          "name": "Success Response",
+          "originalRequest": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"stage\": \"Trồng trọt\",\n    \"description\": \"Gieo hạt và chăm sóc ban đầu\",\n    \"timestamp\": \"2024-01-15T08:00:00\",\n    \"location\": \"Vườn rau hữu cơ số 1\",\n    \"images\": [\n        \"https://example.com/images/planting1.jpg\",\n        \"https://example.com/images/planting2.jpg\"\n    ]\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/v1/farmer/products/{{productId}}/journey",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "farmer", "products", "{{productId}}", "journey"]
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "{\n    \"success\": true,\n    \"message\": \"Thêm giai đoạn hành trình thành công\",\n    \"data\": {\n        \"productId\": \"{{productId}}\",\n        \"journeyId\": \"journey123\",\n        \"stage\": \"Trồng trọt\",\n        \"description\": \"Gieo hạt và chăm sóc ban đầu\",\n        \"timestamp\": \"2024-01-15T08:00:00\",\n        \"location\": \"Vườn rau hữu cơ số 1\",\n        \"images\": [\n            \"https://example.com/images/planting1.jpg\",\n            \"https://example.com/images/planting2.jpg\"\n        ]\n    }\n}"
+        }
+      ]
+    },
+    {
+      "name": "Xem thông tin nguồn gốc sản phẩm",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/v1/farmer/products/{{productId}}/origin",
+          "host": ["{{base_url}}"],
+          "path": ["api", "v1", "farmer", "products", "{{productId}}", "origin"]
+        }
+      },
+      "response": [
+        {
+          "name": "Success Response",
+          "originalRequest": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/v1/farmer/products/{{productId}}/origin",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "farmer", "products", "{{productId}}", "origin"]
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "{\n    \"success\": true,\n    \"message\": \"Lấy thông tin nguồn gốc thành công\",\n    \"data\": {\n        \"productId\": \"{{productId}}\",\n        \"productName\": \"Rau xà lách hữu cơ\",\n        \"productCategory\": \"Rau xanh\",\n        \"imageUrl\": \"https://example.com/images/lettuce.jpg\",\n        \"farmingArea\": \"Vườn rau hữu cơ số 1\",\n        \"certification\": \"Hữu cơ USDA\",\n        \"plantingDate\": \"2024-01-15\",\n        \"harvestDate\": \"2024-03-15\",\n        \"farmingMethod\": \"Canh tác hữu cơ, không sử dụng thuốc bảo vệ thực vật\",\n        \"storageMethod\": \"Bảo quản trong kho lạnh 4-8°C\",\n        \"farmerId\": \"farmer123\",\n        \"farmerName\": \"Nguyễn Văn A\",\n        \"farmName\": \"Nông trại hữu cơ A\",\n        \"farmAddress\": \"Xã B, Huyện C, Tỉnh D\",\n        \"farmerDescription\": \"Nông dân có 10 năm kinh nghiệm trồng rau hữu cơ\",\n        \"farmerImageUrl\": \"https://example.com/images/farmer.jpg\",\n        \"journey\": [\n            {\n                \"stage\": \"Trồng trọt\",\n                \"description\": \"Gieo hạt và chăm sóc ban đầu\",\n                \"timestamp\": \"2024-01-15T08:00:00\",\n                \"location\": \"Vườn rau hữu cơ số 1\",\n                \"images\": [\n                    \"https://example.com/images/planting1.jpg\",\n                    \"https://example.com/images/planting2.jpg\"\n                ]\n            },\n            {\n                \"stage\": \"Chăm sóc\",\n                \"description\": \"Tưới nước và bón phân hữu cơ\",\n                \"timestamp\": \"2024-02-01T09:00:00\",\n                \"location\": \"Vườn rau hữu cơ số 1\",\n                \"images\": [\n                    \"https://example.com/images/care1.jpg\"\n                ]\n            },\n            {\n                \"stage\": \"Thu hoạch\",\n                \"description\": \"Thu hoạch và phân loại\",\n                \"timestamp\": \"2024-03-15T07:00:00\",\n                \"location\": \"Vườn rau hữu cơ số 1\",\n                \"images\": [\n                    \"https://example.com/images/harvest1.jpg\"\n                ]\n            },\n            {\n                \"stage\": \"Đóng gói\",\n                \"description\": \"Đóng gói và vận chuyển\",\n                \"timestamp\": \"2024-03-15T10:00:00\",\n                \"location\": \"Kho đóng gói\",\n                \"images\": [\n                    \"https://example.com/images/packaging1.jpg\"\n                ]\n            }\n        ]\n    }\n}"
+        }
+      ]
+    },
+    {
+      "name": "Xem lịch sử hành trình sản phẩm",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/v1/farmer/products/{{productId}}/journey",
+          "host": ["{{base_url}}"],
+          "path": ["api", "v1", "farmer", "products", "{{productId}}", "journey"]
+        }
+      },
+      "response": [
+        {
+          "name": "Success Response",
+          "originalRequest": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/v1/farmer/products/{{productId}}/journey",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "farmer", "products", "{{productId}}", "journey"]
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "{\n    \"success\": true,\n    \"message\": \"Lấy lịch sử hành trình thành công\",\n    \"data\": {\n        \"productId\": \"{{productId}}\",\n        \"productName\": \"Rau xà lách hữu cơ\",\n        \"journey\": [\n            {\n                \"journeyId\": \"journey123\",\n                \"stage\": \"Trồng trọt\",\n                \"description\": \"Gieo hạt và chăm sóc ban đầu\",\n                \"timestamp\": \"2024-01-15T08:00:00\",\n                \"location\": \"Vườn rau hữu cơ số 1\",\n                \"images\": [\n                    \"https://example.com/images/planting1.jpg\",\n                    \"https://example.com/images/planting2.jpg\"\n                ]\n            },\n            {\n                \"journeyId\": \"journey124\",\n                \"stage\": \"Chăm sóc\",\n                \"description\": \"Tưới nước và bón phân hữu cơ\",\n                \"timestamp\": \"2024-02-01T09:00:00\",\n                \"location\": \"Vườn rau hữu cơ số 1\",\n                \"images\": [\n                    \"https://example.com/images/care1.jpg\"\n                ]\n            },\n            {\n                \"journeyId\": \"journey125\",\n                \"stage\": \"Thu hoạch\",\n                \"description\": \"Thu hoạch và phân loại\",\n                \"timestamp\": \"2024-03-15T07:00:00\",\n                \"location\": \"Vườn rau hữu cơ số 1\",\n                \"images\": [\n                    \"https://example.com/images/harvest1.jpg\"\n                ]\n            },\n            {\n                \"journeyId\": \"journey126\",\n                \"stage\": \"Đóng gói\",\n                \"description\": \"Đóng gói và vận chuyển\",\n                \"timestamp\": \"2024-03-15T10:00:00\",\n                \"location\": \"Kho đóng gói\",\n                \"images\": [\n                    \"https://example.com/images/packaging1.jpg\"\n                ]\n            }\n        ]\n    }\n}"
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:8080",
+      "type": "string"
+    },
+    {
+      "key": "token",
+      "value": "your_jwt_token_here",
+      "type": "string"
+    },
+    {
+      "key": "productId",
+      "value": "product123",
+      "type": "string"
+    }
+  ]
+} 

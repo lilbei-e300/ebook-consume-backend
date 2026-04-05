@@ -1,0 +1,190 @@
+{
+  "info": {
+    "_postman_id": "a1b2c3d4-e5f6-g7h8-i9j0-k1l2m3n4o5p6",
+    "name": "Authentication API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "authentication-api"
+  },
+  "item": [
+    {
+      "name": "Đăng ký tài khoản",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"username\": \"example_user\",\n    \"email\": \"example@email.com\",\n    \"password\": \"password123\",\n    \"fullName\": \"Example User\",\n    \"phone\": \"0123456789\",\n    \"address\": \"123 Example Street\",\n    \"role\": \"consumer\"\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/auth/register",
+          "host": ["{{base_url}}"],
+          "path": ["auth", "register"]
+        },
+        "description": "Đăng ký tài khoản mới"
+      },
+      "response": [
+        {
+          "name": "Đăng ký thành công",
+          "originalRequest": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"username\": \"example_user\",\n    \"email\": \"example@email.com\",\n    \"password\": \"password123\",\n    \"fullName\": \"Example User\",\n    \"phone\": \"0123456789\",\n    \"address\": \"123 Example Street\",\n    \"role\": \"consumer\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/auth/register",
+              "host": ["{{base_url}}"],
+              "path": ["auth", "register"]
+            }
+          },
+          "status": "Created",
+          "code": 201,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"code\": 201,\n  \"message\": \"Đăng ký tài khoản thành công\",\n  \"data\": {\n    \"id\": 1,\n    \"username\": \"example_user\",\n    \"email\": \"example@email.com\",\n    \"fullName\": \"Example User\",\n    \"phone\": \"0123456789\",\n    \"address\": \"123 Example Street\",\n    \"role\": \"consumer\",\n    \"status\": \"pending\",\n    \"imageUrl\": null,\n    \"createdAt\": \"2024-03-20T10:00:00\",\n    \"updatedAt\": \"2024-03-20T10:00:00\"\n  }\n}"
+        },
+        {
+          "name": "Username đã tồn tại",
+          "originalRequest": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"username\": \"existing_user\",\n    \"email\": \"new@email.com\",\n    \"password\": \"password123\",\n    \"fullName\": \"New User\",\n    \"phone\": \"0987654321\",\n    \"address\": \"456 New Street\",\n    \"role\": \"consumer\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/auth/register",
+              "host": ["{{base_url}}"],
+              "path": ["auth", "register"]
+            }
+          },
+          "status": "Conflict",
+          "code": 409,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"code\": 409,\n  \"message\": \"Username đã tồn tại\",\n  \"data\": null\n}"
+        },
+        {
+          "name": "Email đã tồn tại",
+          "originalRequest": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"username\": \"new_user\",\n    \"email\": \"existing@email.com\",\n    \"password\": \"password123\",\n    \"fullName\": \"New User\",\n    \"phone\": \"0987654321\",\n    \"address\": \"456 New Street\",\n    \"role\": \"consumer\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/auth/register",
+              "host": ["{{base_url}}"],
+              "path": ["auth", "register"]
+            }
+          },
+          "status": "Conflict",
+          "code": 409,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"code\": 409,\n  \"message\": \"Email đã tồn tại\",\n  \"data\": null\n}"
+        },
+        {
+          "name": "Dữ liệu không hợp lệ",
+          "originalRequest": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"username\": \"ab\",\n    \"email\": \"invalid-email\",\n    \"password\": \"123\",\n    \"fullName\": \"\",\n    \"phone\": \"123\",\n    \"address\": \"\",\n    \"role\": \"invalid_role\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/auth/register",
+              "host": ["{{base_url}}"],
+              "path": ["auth", "register"]
+            }
+          },
+          "status": "Bad Request",
+          "code": 400,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"code\": 400,\n  \"message\": \"Dữ liệu không hợp lệ\",\n  \"data\": [\n    {\n      \"field\": \"username\",\n      \"message\": \"Tên đăng nhập phải từ 3 đến 50 ký tự\"\n    },\n    {\n      \"field\": \"email\",\n      \"message\": \"Email không hợp lệ\"\n    },\n    {\n      \"field\": \"password\",\n      \"message\": \"Mật khẩu phải có ít nhất 6 ký tự\"\n    },\n    {\n      \"field\": \"fullName\",\n      \"message\": \"Họ tên không được để trống\"\n    },\n    {\n      \"field\": \"phone\",\n      \"message\": \"Số điện thoại phải có 10 chữ số\"\n    },\n    {\n      \"field\": \"role\",\n      \"message\": \"Vai trò không hợp lệ\"\n    }\n  ]\n}"
+        }
+      ]
+    }
+  ],
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "exec": [""]
+      }
+    },
+    {
+      "listen": "test",
+      "script": {
+        "type": "text/javascript",
+        "exec": [""]
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:8080/api/v1",
+      "type": "string"
+    }
+  ]
+} 
